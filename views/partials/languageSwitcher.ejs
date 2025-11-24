@@ -1,0 +1,42 @@
+<!-- Language Switcher - Compact -->
+<div class="language-switcher-compact">
+  <a href="?lang=en" class="lang-btn <%= currentLanguage === 'en' ? 'active' : '' %>" title="English">EN</a>
+  <span class="lang-divider">|</span>
+  <a href="?lang=ar" class="lang-btn <%= currentLanguage === 'ar' ? 'active' : '' %>" title="العربية">ع</a>
+</div>
+
+<style>
+  .language-switcher-compact {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px;
+    margin: 0 5px;
+  }
+  
+  .language-switcher-compact .lang-btn {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+  
+  .language-switcher-compact .lang-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  .language-switcher-compact .lang-btn.active {
+    background: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+  }
+  
+  .language-switcher-compact .lang-divider {
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 300;
+  }
+</style>

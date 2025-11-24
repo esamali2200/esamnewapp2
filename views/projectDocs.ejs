@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Project Documentation - Zliten Medical Center Management System" />
+    <title>Project Documentation - Hospital Management System</title>
+    <link rel="shortcut icon" href="../img/ali.png" type="image/x-icon">
+    <link rel="stylesheet" href="../bootstrap-icons-1.10.5/font/bootstrap-icons.min.css"/>
+    <link href="../css/bootstrap.min.css" rel="stylesheet" />
+    
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+        color: #2c3e50;
+        line-height: 1.6;
+      }
+
+      .documentation-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Header */
+      .doc-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 60px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .doc-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+        background-size: cover;
+        opacity: 0.3;
+      }
+
+      .doc-header h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .doc-header .subtitle {
+        font-size: 1.3rem;
+        opacity: 0.95;
+        font-weight: 300;
+        position: relative;
+        z-index: 1;
+      }
+
+      .doc-header .metadata {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+      }
+
+      .metadata-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px 20px;
+        border-radius: 50px;
+        backdrop-filter: blur(10px);
+      }
+
+      /* Content */
+      .doc-content {
+        padding: 50px 60px;
+      }
+
+      .section {
+        margin-bottom: 60px;
+        animation: slideIn 0.6s ease-out;
+        animation-fill-mode: both;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .section:nth-child(1) { animation-delay: 0.1s; }
+      .section:nth-child(2) { animation-delay: 0.2s; }
+      .section:nth-child(3) { animation-delay: 0.3s; }
+      .section:nth-child(4) { animation-delay: 0.4s; }
+      .section:nth-child(5) { animation-delay: 0.5s; }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #667eea;
+      }
+
+      .section-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c3e50;
+      }
+
+      .section-content {
+        font-size: 1.05rem;
+        color: #555;
+        line-height: 1.8;
+      }
+
+      /* Overview Cards */
+      .overview-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 25px;
+      }
+
+      .overview-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .overview-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .overview-card h3 {
+        color: #667eea;
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+
+      .overview-card p {
+        color: #555;
+        font-size: 0.95rem;
+        margin: 0;
+      }
+
+      /* Tech Stack */
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 25px;
+      }
+
+      .tech-item {
+        background: white;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 25px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .tech-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+        transition: left 0.5s ease;
+      }
+
+      .tech-item:hover::before {
+        left: 100%;
+      }
+
+      .tech-item:hover {
+        border-color: #667eea;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+      }
+
+      .tech-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: #667eea;
+      }
+
+      .tech-name {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #2c3e50;
+        margin-bottom: 8px;
+      }
+
+      .tech-version {
+        font-size: 0.85rem;
+        color: #6c757d;
+      }
+
+      /* Features List */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 25px;
+      }
+
+      .feature-item {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 12px;
+        border-left: 4px solid #667eea;
+        transition: all 0.3s ease;
+      }
+
+      .feature-item:hover {
+        background: #e9ecef;
+        border-left-width: 8px;
+        transform: translateX(5px);
+      }
+
+      .feature-item h4 {
+        color: #667eea;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .feature-item p {
+        color: #555;
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      /* Challenges */
+      .challenge-item {
+        background: white;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+      }
+
+      .challenge-item:hover {
+        border-color: #dc3545;
+        box-shadow: 0 5px 15px rgba(220, 53, 69, 0.1);
+      }
+
+      .challenge-header {
+        display: flex;
+        align-items: start;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .challenge-number {
+        min-width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #f85032 0%, #e73827 100%);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .challenge-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 10px;
+      }
+
+      .challenge-description {
+        color: #555;
+        margin-bottom: 15px;
+        padding-left: 55px;
+      }
+
+      .solution {
+        background: #d4edda;
+        border-left: 4px solid #28a745;
+        padding: 15px;
+        margin-left: 55px;
+        border-radius: 8px;
+      }
+
+      .solution-label {
+        font-weight: 700;
+        color: #155724;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .solution-text {
+        color: #155724;
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      /* Statistics */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        margin-top: 25px;
+      }
+
+      .stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        font-size: 1rem;
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      .doc-footer {
+        background: #f8f9fa;
+        padding: 40px;
+        text-align: center;
+        border-top: 1px solid #dee2e6;
+      }
+
+      .doc-footer p {
+        color: #6c757d;
+        margin-bottom: 10px;
+      }
+
+      .badge-custom {
+        display: inline-block;
+        padding: 8px 16px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin: 5px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .doc-header {
+          padding: 40px 20px;
+        }
+
+        .doc-header h1 {
+          font-size: 2rem;
+        }
+
+        .doc-header .subtitle {
+          font-size: 1rem;
+        }
+
+        .doc-content {
+          padding: 30px 25px;
+        }
+
+        .section-title {
+          font-size: 1.5rem;
+        }
+
+        .tech-grid {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+
+        .metadata {
+          flex-direction: column;
+          gap: 10px !important;
+        }
+      }
+
+      /* Code Blocks */
+      code {
+        background: #f8f9fa;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        color: #e83e8c;
+        font-size: 0.9em;
+      }
+
+      /* Lists */
+      ul, ol {
+        padding-left: 25px;
+        margin-bottom: 20px;
+      }
+
+      li {
+        margin-bottom: 10px;
+        color: #555;
+      }
+
+      strong {
+        color: #2c3e50;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="documentation-container">
+      <!-- Header -->
+      <div class="doc-header">
+        <h1>🏥 Hospital Management System</h1>
+        <p class="subtitle">Zliten Medical Center - Comprehensive Patient & Staff Management Platform</p>
+        <div class="metadata">
+          <div class="metadata-item">
+            <i class="bi bi-calendar-event"></i>
+            <span>November 2025</span>
+          </div>
+          <div class="metadata-item">
+            <i class="bi bi-code-square"></i>
+            <span>Full-Stack Web Application</span>
+          </div>
+          <div class="metadata-item">
+            <i class="bi bi-globe"></i>
+            <span>Bilingual (EN/AR)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="doc-content">
+        
+        <!-- Executive Summary -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="bi bi-file-text"></i>
+            </div>
+            <h2 class="section-title">Executive Summary</h2>
+          </div>
+          <div class="section-content">
+            <p>
+              The Hospital Management System is a comprehensive web-based application designed for Zliten Medical Center 
+              to streamline patient registration, staff management, and medical operations. Built with modern web technologies, 
+              the system provides a bilingual interface (English & Arabic) with full RTL (Right-to-Left) support, enabling 
+              seamless operations for healthcare professionals in Libya.
+            </p>
+            <p style="margin-top: 15px;">
+              This thesis-level project demonstrates advanced full-stack development capabilities, including complex data 
+              modeling, real-time analytics, multilingual internationalization, and responsive UI/UX design principles.
+            </p>
+          </div>
+        </div>
+
+        <!-- Project Overview -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="bi bi-info-circle"></i>
+            </div>
+            <h2 class="section-title">Project Overview</h2>
+          </div>
+          <div class="overview-cards">
+            <div class="overview-card">
+              <h3>🎯 Objective</h3>
+              <p>Digitalize hospital operations with an intuitive, bilingual platform for managing patients, staff, and surgical procedures efficiently.</p>
+            </div>
+            <div class="overview-card">
+              <h3>👥 Target Users</h3>
+              <p>Medical administrators, surgeons, nurses, anesthesiologists, and hospital management staff.</p>
+            </div>
+            <div class="overview-card">
+              <h3>🌍 Scope</h3>
+              <p>Full-featured CRUD operations, real-time dashboards, multilingual support, and advanced filtering capabilities.</p>
+            </div>
+            <div class="overview-card">
+              <h3>🚀 Deployment</h3>
+              <p>Cloud-ready architecture with MongoDB Atlas database and Node.js runtime environment.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="bi bi-layers"></i>
+            </div>
+            <h2 class="section-title">Technology Stack</h2>
+          </div>
+          
+          <div class="section-content" style="margin-bottom: 25px;">
+            <strong>Backend Technologies</strong>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-server"></i>
+              </div>
+              <div class="tech-name">Node.js</div>
+              <div class="tech-version">v24.11.0</div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-lightning"></i>
+              </div>
+              <div class="tech-name">Express.js</div>
+              <div class="tech-version">v4.21.1</div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-database"></i>
+              </div>
+              <div class="tech-name">MongoDB</div>
+              <div class="tech-version">Atlas Cloud</div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-diagram-3"></i>
+              </div>
+              <div class="tech-name">Mongoose</div>
+              <div class="tech-version">v8.8.0</div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-translate"></i>
+              </div>
+              <div class="tech-name">i18n</div>
+              <div class="tech-version">v0.15.1</div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-cookie"></i>
+              </div>
+              <div class="tech-name">Cookie Parser</div>
+              <div class="tech-version">v1.4.6</div>
+            </div>
+          </div>
+
+          <div class="section-content" style="margin: 40px 0 25px;">
+            <strong>Frontend Technologies</strong>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-file-earmark-code"></i>
+              </div>
+              <div class="tech-name">EJS</div>
+              <div class="tech-version">v3.1.10</div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-bootstrap"></i>
+              </div>
+              <div class="tech-name">Bootstrap 5</div>
+              <div class="tech-version">Local CSS</div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-bar-chart"></i>
+              </div>
+              <div class="tech-name">Chart.js</div>
+              <div class="tech-version">Latest</div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-calendar"></i>
+              </div>
+              <div class="tech-name">Moment.js</div>
+              <div class="tech-version">Date Formatting</div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-palette"></i>
+              </div>
+              <div class="tech-name">Custom CSS</div>
+              <div class="tech-version">RTL Support</div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-icon">
+                <i class="bi bi-filetype-js"></i>
+              </div>
+              <div class="tech-name">Vanilla JS</div>
+              <div class="tech-version">ES6+</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Features -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="bi bi-star"></i>
+            </div>
+            <h2 class="section-title">Key Features</h2>
+          </div>
+          <div class="features-grid">
+            <div class="feature-item">
+              <h4><i class="bi bi-person-plus"></i> Patient Management</h4>
+              <p>Complete CRUD operations for patient records with multi-step forms, medical history, and surgical team assignment.</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-people"></i> Staff Directory</h4>
+              <p>Comprehensive staff management with categorization (Doctor, Nurse, Technician), department assignments, and status tracking.</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-speedometer2"></i> Real-Time Dashboard</h4>
+              <p>Interactive analytics with Chart.js visualizations showing patient demographics, department distribution, and staff metrics.</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-globe"></i> Bilingual Interface</h4>
+              <p>Full English/Arabic translation with persistent language selection using cookies and proper RTL layout support.</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-search"></i> Advanced Filtering</h4>
+              <p>Real-time search and filter capabilities across patients and staff with multiple criteria (department, status, type).</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-phone"></i> Responsive Design</h4>
+              <p>Mobile-first approach with Bootstrap 5 grid system ensuring optimal viewing on all devices and screen sizes.</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-shield-check"></i> Data Validation</h4>
+              <p>Client-side and server-side validation ensuring data integrity and preventing duplicate entries.</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-gear"></i> Centralized Components</h4>
+              <p>Reusable EJS partials (navbar, language switcher) reducing code duplication and improving maintainability.</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-hospital"></i> Medical Staff Assignment</h4>
+              <p>Dynamic dropdown selection for surgical teams, anesthesiologists, and nursing staff with autocomplete functionality.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Challenges & Solutions -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <h2 class="section-title">Challenges & Solutions</h2>
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-header">
+              <div class="challenge-number">1</div>
+              <div>
+                <div class="challenge-title">RTL Layout Grid System Chaos</div>
+              </div>
+            </div>
+            <div class="challenge-description">
+              <strong>Problem:</strong> When switching to Arabic (RTL mode), Bootstrap's grid system collapsed. All dashboard cards stacked vertically instead of displaying in a 4-column layout, breaking the entire page design.
+            </div>
+            <div class="solution">
+              <div class="solution-label">
+                <i class="bi bi-check-circle-fill"></i>
+                Solution
+              </div>
+              <p class="solution-text">
+                Removed Bootstrap RTL CDN due to CSS conflicts. Implemented custom RTL CSS rules with <code>!important</code> flags 
+                to force column widths: <code>[dir="rtl"] .col-xl-3 { width: 25% !important; }</code>, 
+                <code>.col-xl-4 { width: 33.33% !important; }</code>, <code>.col-xl-6 { width: 50% !important; }</code>. 
+                Added responsive breakpoints with media queries for XL, LG, MD, and SM screens.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-header">
+              <div class="challenge-number">2</div>
+              <div>
+                <div class="challenge-title">Navbar Button Ordering in RTL</div>
+              </div>
+            </div>
+            <div class="challenge-description">
+              <strong>Problem:</strong> In Arabic RTL mode, navbar buttons displayed in the same order as English (LTR), violating RTL reading conventions. The view-toggle buttons (Dashboard/All Patients/All Staff) appeared reversed.
+            </div>
+            <div class="solution">
+              <div class="solution-label">
+                <i class="bi bi-check-circle-fill"></i>
+                Solution
+              </div>
+              <p class="solution-text">
+                Implemented conditional HTML rendering in <code>navbar.ejs</code> using <code>&lt;% if (isRTL) { %&gt;</code>. 
+                For RTL: reversed HTML element order (Logout → Language → Add Staff → Add Patient → Staff/Patients/Dashboard) 
+                while applying <code>flex-direction: row;</code> to view-toggle. This ensures correct visual display: 
+                Dashboard buttons on right, Logout on left.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-header">
+              <div class="challenge-number">3</div>
+              <div>
+                <div class="challenge-title">Language Switcher Positioning</div>
+              </div>
+            </div>
+            <div class="challenge-description">
+              <strong>Problem:</strong> Language switcher button appeared in the top-left corner of the screen, completely detached from the navbar, making it difficult for users to find and use.
+            </div>
+            <div class="solution">
+              <div class="solution-label">
+                <i class="bi bi-check-circle-fill"></i>
+                Solution
+              </div>
+              <p class="solution-text">
+                Created <code>partials/languageSwitcher.ejs</code> with compact inline design ("EN | ع" format). 
+                Integrated directly into navbar between "Add Staff" and "Logout" buttons. Applied purple gradient styling 
+                matching the site theme with proper spacing and active state indicators.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-header">
+              <div class="challenge-number">4</div>
+              <div>
+                <div class="challenge-title">Code Duplication Across Pages</div>
+              </div>
+            </div>
+            <div class="challenge-description">
+              <strong>Problem:</strong> Navbar HTML was duplicated across Dashboard, All Patients, and All Staff pages. Any navbar update required editing multiple files, violating DRY principle and causing maintenance issues.
+            </div>
+            <div class="solution">
+              <div class="solution-label">
+                <i class="bi bi-check-circle-fill"></i>
+                Solution
+              </div>
+              <p class="solution-text">
+                Created centralized <code>views/partials/navbar.ejs</code> component accepting parameters: 
+                <code>activePage</code>, <code>pageTitle</code>, <code>pageSubtitle</code>, <code>pageIcon</code>, <code>isRTL</code>, <code>csrfToken</code>. 
+                Used <code>&lt;%- include('partials/navbar', { ... }) %&gt;</code> in all pages. Single source of truth for navbar structure.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-header">
+              <div class="challenge-number">5</div>
+              <div>
+                <div class="challenge-title">Text Not Translating to Arabic</div>
+              </div>
+            </div>
+            <div class="challenge-description">
+              <strong>Problem:</strong> Despite i18n setup, most UI text remained in English when switching to Arabic. Hardcoded strings were scattered throughout EJS templates.
+            </div>
+            <div class="solution">
+              <div class="solution-label">
+                <i class="bi bi-check-circle-fill"></i>
+                Solution
+              </div>
+              <p class="solution-text">
+                Systematically replaced all hardcoded text with <code>&lt;%= __('translation.key') %&gt;</code> calls. 
+                Created comprehensive translation dictionaries in <code>locales/en.json</code> and <code>locales/ar.json</code> 
+                with 200+ keys organized in namespaces (common, nav, dashboard, patient, staff, medical_staff). 
+                Used <code>multi_replace_string_in_file</code> for efficient bulk replacements.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-header">
+              <div class="challenge-number">6</div>
+              <div>
+                <div class="challenge-title">Action Buttons Layout in Table</div>
+              </div>
+            </div>
+            <div class="challenge-description">
+              <strong>Problem:</strong> In the All Staff table, three action buttons (View, Edit, Delete) weren't staying inline. The third button wrapped to a new line, breaking the table layout.
+            </div>
+            <div class="solution">
+              <div class="solution-label">
+                <i class="bi bi-check-circle-fill"></i>
+                Solution
+              </div>
+              <p class="solution-text">
+                Added <code>white-space: nowrap;</code> CSS property to the actions column <code>&lt;td&gt;</code> element. 
+                This prevents line wrapping, ensuring all three buttons remain horizontally aligned regardless of content width.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-header">
+              <div class="challenge-number">7</div>
+              <div>
+                <div class="challenge-title">Language Persistence Across Sessions</div>
+              </div>
+            </div>
+            <div class="challenge-description">
+              <strong>Problem:</strong> Users had to reselect their language preference every time they visited the site, leading to poor user experience.
+            </div>
+            <div class="solution">
+              <div class="solution-label">
+                <i class="bi bi-check-circle-fill"></i>
+                Solution
+              </div>
+              <p class="solution-text">
+                Implemented cookie-based language persistence using <code>cookie-parser</code> middleware. Language preference 
+                stored with 1-year expiry: <code>res.cookie('language', lang, { maxAge: 365 * 24 * 60 * 60 * 1000 })</code>. 
+                Also stored in session for redundancy. Middleware checks query parameter → cookie → session → default ('en').
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-header">
+              <div class="challenge-number">8</div>
+              <div>
+                <div class="challenge-title">MongoDB Connection Stability</div>
+              </div>
+            </div>
+            <div class="challenge-description">
+              <strong>Problem:</strong> Initial MongoDB Atlas connection used deprecated options causing warnings and potential connection drops.
+            </div>
+            <div class="solution">
+              <div class="solution-label">
+                <i class="bi bi-check-circle-fill"></i>
+                Solution
+              </div>
+              <p class="solution-text">
+                Updated Mongoose connection to remove deprecated options (<code>useNewUrlParser</code>, <code>useUnifiedTopology</code>). 
+                Used modern connection string with proper error handling and retry logic. Implemented connection event listeners 
+                for <code>connected</code>, <code>error</code>, and <code>disconnected</code> states.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Architecture & Database -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="bi bi-diagram-3"></i>
+            </div>
+            <h2 class="section-title">System Architecture</h2>
+          </div>
+          <div class="section-content">
+            <h4 style="color: #667eea; margin-bottom: 15px;">MVC Pattern Implementation</h4>
+            <ul>
+              <li><strong>Models:</strong> Mongoose schemas for Patient and Staff collections with comprehensive field definitions and validation</li>
+              <li><strong>Views:</strong> EJS templates with partials for reusable components (navbar, language switcher)</li>
+              <li><strong>Controllers:</strong> Express route handlers managing CRUD operations, data validation, and business logic</li>
+              <li><strong>Middleware:</strong> i18n for internationalization, cookie-parser for session management, body-parser for request parsing</li>
+            </ul>
+
+            <h4 style="color: #667eea; margin: 30px 0 15px;">Database Schema Design</h4>
+            <p><strong>Patient Collection:</strong></p>
+            <ul>
+              <li>Personal Information: firstName, lastName, age, gender, telephone, mobileNumber, address, city, bloodType</li>
+              <li>Medical Information: Department, diagnosis, TypeofOperation, surgeryDate, fileNU (file number)</li>
+              <li>Medical Staff: surgeon, assistantSurgeon1, assistantSurgeon2, surgicalResident, anesthesiaType, anesthesiologist, assistantAnesthesiologist, anesthesiaTechnician, scrubNurse, circulatingNurse, scrubNurseAssistant, perfusionist, radiologyTech, orTech</li>
+              <li>Timestamps: createdAt, updatedAt (auto-generated by Mongoose)</li>
+            </ul>
+
+            <p style="margin-top: 20px;"><strong>Staff Collection:</strong></p>
+            <ul>
+              <li>Personal Details: firstName, lastName, gender, age, mobileNumber, bloodType, address, country</li>
+              <li>Professional Data: staffType (Doctor/Nurse/Technician/Administrative), department, employeeId, specialization, licenseNumber, experience, joiningDate, email</li>
+              <li>Status: status (Active/On Leave/Inactive), qualifications, notes</li>
+              <li>Emergency Contact: emergencyContactName, emergencyContactNumber, emergencyRelationship</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Project Statistics -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="bi bi-graph-up"></i>
+            </div>
+            <h2 class="section-title">Project Statistics</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number">10+</div>
+              <div class="stat-label">Technologies Used</div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);">
+              <div class="stat-number">15+</div>
+              <div class="stat-label">Database Collections & Fields</div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+              <div class="stat-number">200+</div>
+              <div class="stat-label">Translation Keys</div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+              <div class="stat-number">8</div>
+              <div class="stat-label">Major Challenges Solved</div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+              <div class="stat-number">5</div>
+              <div class="stat-label">Reusable Components</div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Mobile Responsive</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Future Enhancements -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="bi bi-rocket"></i>
+            </div>
+            <h2 class="section-title">Future Enhancements</h2>
+          </div>
+          <div class="features-grid">
+            <div class="feature-item">
+              <h4><i class="bi bi-shield-lock"></i> Authentication System</h4>
+              <p>Implement JWT-based authentication with role-based access control (Admin, Doctor, Nurse, Receptionist).</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-file-earmark-pdf"></i> Report Generation</h4>
+              <p>PDF export functionality for patient records, staff directories, and statistical reports.</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-bell"></i> Notification System</h4>
+              <p>Real-time alerts for upcoming surgeries, staff assignments, and critical patient updates.</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-calendar-check"></i> Appointment Scheduling</h4>
+              <p>Calendar integration for managing patient appointments, surgery schedules, and staff shifts.</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-clipboard-data"></i> Advanced Analytics</h4>
+              <p>Predictive analytics for patient flow, resource allocation, and operational efficiency metrics.</p>
+            </div>
+            <div class="feature-item">
+              <h4><i class="bi bi-cloud-upload"></i> File Upload System</h4>
+              <p>Secure document storage for medical records, X-rays, lab results, and staff certifications.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conclusion -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="bi bi-award"></i>
+            </div>
+            <h2 class="section-title">Conclusion</h2>
+          </div>
+          <div class="section-content">
+            <p>
+              This Hospital Management System demonstrates a comprehensive understanding of full-stack web development, 
+              from database design and backend architecture to frontend UI/UX and internationalization. The project 
+              successfully addresses real-world healthcare management challenges through modern web technologies and 
+              best practices.
+            </p>
+            <p style="margin-top: 15px;">
+              Key achievements include implementing a fully bilingual interface with proper RTL support, solving complex 
+              CSS layout issues in RTL mode, creating reusable component architecture, and ensuring responsive design 
+              across all devices. The system handles complex medical staff assignments, provides real-time analytics, 
+              and maintains data integrity through comprehensive validation.
+            </p>
+            <p style="margin-top: 15px;">
+              The challenges encountered and solved during development—particularly RTL layout management, navbar ordering, 
+              and language persistence—demonstrate problem-solving abilities and attention to detail essential for 
+              enterprise-level applications. The modular codebase and centralized components ensure scalability and 
+              maintainability for future enhancements.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="doc-footer">
+        <p><strong>Developed by:</strong> Esam Ben Yahya</p>
+        <p><strong>Institution:</strong> Zliten Medical Center</p>
+        <p style="margin-top: 20px;">
+          <span class="badge-custom">Node.js</span>
+          <span class="badge-custom">Express</span>
+          <span class="badge-custom">MongoDB</span>
+          <span class="badge-custom">EJS</span>
+          <span class="badge-custom">Bootstrap 5</span>
+          <span class="badge-custom">i18n</span>
+          <span class="badge-custom">Chart.js</span>
+        </p>
+        <p style="margin-top: 20px; color: #999; font-size: 0.9rem;">
+          © 2025 Zliten Medical Center. All Rights Reserved.
+        </p>
+      </div>
+
+    </div>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

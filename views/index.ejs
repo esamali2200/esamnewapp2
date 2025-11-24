@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="<%= currentLanguage %>" data-bs-theme="auto" dir="<%= isRTL ? 'rtl' : 'ltr' %>">
+  <head>
+    <script src="./js/color-modes.js"></script>
+    <link rel="stylesheet" href="./bootstrap-icons-1.10.5/font/bootstrap-icons.min.css"/>
+    <link href="./css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="shortcut icon" href="./img/ali.png" type="image/x-icon">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="<%= __('common.hospital_name') %> Dashboard" />
+    <meta name="author" content="ZCM" />
+    <title><%= __('nav.dashboard') %> - <%= __('common.hospital_name') %></title>
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .dashboard-container {
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      /* Stats Cards */
+      .stat-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .stat-card .icon-wrapper {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: white;
+        margin-block-end: 15px;
+      }
+
+      /* RTL Fixes */
+      [dir="rtl"] .stat-card .icon-wrapper {
+        margin-inline-start: auto;
+      }
+
+      [dir="rtl"] .trend {
+        direction: ltr;
+      }
+
+      [dir="rtl"] .view-toggle {
+        flex-direction: row-reverse;
+      }
+
+      [dir="rtl"] .header-actions {
+        flex-direction: row-reverse;
+      }
+
+      /* RTL Navbar Spacing */
+      [dir="rtl"] .header-actions form {
+        margin-inline-start: 0 !important;
+        margin-inline-end: 10px !important;
+      }
+
+      [dir="rtl"] .btn-add-patient,
+      [dir="rtl"] .view-toggle,
+      [dir="rtl"] .language-switcher-compact {
+        margin-inline-start: 0;
+        margin-inline-end: 10px;
+      }
+
+      /* RTL Fixes */
+      [dir="rtl"] {
+        direction: rtl;
+      }
+      
+      /* Ensure Bootstrap grid works in RTL - Don't override column widths */
+      [dir="rtl"] .row {
+        display: flex;
+        flex-wrap: wrap;
+        margin-right: calc(var(--bs-gutter-x, 1.5rem) * -0.5);
+        margin-left: calc(var(--bs-gutter-x, 1.5rem) * -0.5);
+      }
+
+      /* Force responsive columns to work in RTL with !important */
+      [dir="rtl"] .col-xl-3 {
+        flex: 0 0 auto !important;
+        width: 25% !important;
+      }
+
+      [dir="rtl"] .col-xl-4 {
+        flex: 0 0 auto !important;
+        width: 33.3333% !important;
+      }
+
+      [dir="rtl"] .col-xl-6 {
+        flex: 0 0 auto !important;
+        width: 50% !important;
+      }
+
+      [dir="rtl"] .col-lg-6 {
+        flex: 0 0 auto !important;
+        width: 50% !important;
+      }
+
+      [dir="rtl"] .col-md-6 {
+        flex: 0 0 auto !important;
+        width: 50% !important;
+      }
+
+      [dir="rtl"] .col-12 {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+      }
+
+      @media (min-width: 1200px) {
+        [dir="rtl"] .col-xl-3 {
+          width: 25% !important;
+        }
+        [dir="rtl"] .col-xl-4 {
+          width: 33.3333% !important;
+        }
+        [dir="rtl"] .col-xl-6 {
+          width: 50% !important;
+        }
+      }
+
+      @media (min-width: 992px) and (max-width: 1199px) {
+        [dir="rtl"] .col-lg-6 {
+          width: 50% !important;
+        }
+        [dir="rtl"] .col-xl-3 {
+          width: 50% !important;
+        }
+        [dir="rtl"] .col-xl-4 {
+          width: 50% !important;
+        }
+      }
+
+      @media (min-width: 768px) and (max-width: 991px) {
+        [dir="rtl"] .col-md-6 {
+          width: 50% !important;
+        }
+        [dir="rtl"] .col-xl-3,
+        [dir="rtl"] .col-xl-4,
+        [dir="rtl"] .col-lg-6 {
+          width: 50% !important;
+        }
+      }
+
+      @media (max-width: 767px) {
+        [dir="rtl"] .col-xl-3,
+        [dir="rtl"] .col-xl-4,
+        [dir="rtl"] .col-md-6,
+        [dir="rtl"] .col-lg-6 {
+          width: 100% !important;
+        }
+      }
+
+      /* RTL Text Alignment */
+      [dir="rtl"] .dashboard-header h1,
+      [dir="rtl"] .recent-patients h4,
+      [dir="rtl"] .staff-card h4 {
+        text-align: right;
+      }
+
+      [dir="rtl"] .stat-card {
+        text-align: right;
+      }
+
+      [dir="rtl"] table {
+        text-align: right;
+      }
+
+      /* RTL Chart Fixes */
+      [dir="rtl"] canvas {
+        direction: ltr;
+      }
+
+      .stat-card.primary .icon-wrapper { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+      .stat-card.success .icon-wrapper { background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%); }
+      .stat-card.warning .icon-wrapper { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+      .stat-card.info .icon-wrapper { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+
+      .stat-card h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 10px 0 5px 0;
+        color: #2c3e50;
+      }
+
+      .stat-card p {
+        color: #7f8c8d;
+        font-size: 0.95rem;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      .stat-card .trend {
+        font-size: 0.85rem;
+        margin-top: 10px;
+      }
+
+      .stat-card .trend.up {
+        color: #27ae60;
+      }
+
+      .stat-card .trend.down {
+        color: #e74c3c;
+      }
+
+      /* Chart Cards */
+      .chart-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        min-height: 400px;
+      }
+
+      .chart-card h4 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+      }
+
+      .chart-card canvas {
+        max-height: 350px;
+        width: 100% !important;
+        height: auto !important;
+      }
+
+      /* Staff List Cards */
+      .staff-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 0;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        max-height: 400px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .staff-card h4 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin: 0;
+        font-size: 1.2rem;
+        padding: 20px 20px 15px 20px;
+        background: rgba(255, 255, 255, 0.95);
+        border-bottom: 1px solid #e9ecef;
+        flex-shrink: 0;
+      }
+
+      .staff-card-content {
+        overflow-y: auto;
+        padding: 15px 20px 20px 20px;
+      }
+
+      .staff-item {
+        padding: 12px;
+        margin-bottom: 10px;
+        border-inline-start: 4px solid #667eea;
+        background: #f8f9fa;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.2s ease;
+      }
+
+      .staff-item:hover {
+        background: #e9ecef;
+        transform: translateX(5px);
+      }
+
+      [dir="rtl"] .staff-item:hover {
+        transform: translateX(-5px);
+      }
+
+      .staff-name {
+        font-weight: 600;
+        color: #2c3e50;
+      }
+
+      .staff-count {
+        background: #667eea;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      /* Recent Patients Table */
+      .recent-patients {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .recent-patients h4 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+      }
+
+      .recent-patients table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .recent-patients table thead th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        border: none;
+      }
+
+      .recent-patients table tbody td {
+        padding: 12px;
+        border-bottom: 1px solid #e9ecef;
+        color: #2c3e50;
+      }
+
+      .recent-patients table tbody tr:hover {
+        background: #f8f9fa;
+      }
+
+      .badge-dept {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .action-btn-mini {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        transition: all 0.2s ease;
+        border: 1px solid;
+        margin: 0 2px;
+      }
+
+      .action-btn-mini:hover {
+        transform: scale(1.1);
+      }
+
+      .action-btn-view {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+        color: white;
+      }
+
+      .action-btn-view:hover {
+        background-color: #138496;
+        color: white;
+      }
+
+      .action-btn-edit {
+        background-color: #007bff;
+        border-color: #007bff;
+        color: white;
+      }
+
+      .action-btn-edit:hover {
+        background-color: #0056b3;
+        color: white;
+      }
+
+      /* Header */
+      .dashboard-header {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 20px 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .dashboard-header h1 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin: 0;
+        font-size: 1.8rem;
+      }
+
+      .dashboard-header .header-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      /* Language Switcher in Header */
+      .header-actions .language-switcher-compact {
+        margin-inline-start: auto;
+      }
+
+      .btn-add-patient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-add-patient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        color: white;
+      }
+
+      /* View Toggle */
+      .view-toggle {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 4px;
+        display: inline-flex;
+        gap: 4px;
+      }
+
+      .view-toggle button {
+        padding: 8px 16px;
+        border: none;
+        background: transparent;
+        border-radius: 6px;
+        font-weight: 600;
+        color: #6c757d;
+        transition: all 0.2s ease;
+        cursor: pointer;
+      }
+
+      .view-toggle button.active {
+        background: white;
+        color: #667eea;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* All Patients Section */
+      .all-patients-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .all-patients-section h4 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+      }
+
+      .search-filter-bar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .search-filter-bar input,
+      .search-filter-bar select {
+        flex: 1;
+        min-width: 200px;
+        padding: 10px 15px;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        font-size: 0.95rem;
+      }
+
+      .search-filter-bar .btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      .patients-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .patients-table thead th {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        color: white;
+        padding: 12px 8px;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        border: none;
+      }
+
+      .patients-table tbody td {
+        padding: 10px 8px;
+        border-bottom: 1px solid #e9ecef;
+        color: #2c3e50;
+        font-size: 0.9rem;
+      }
+
+      .patients-table tbody tr:nth-child(even) {
+        background-color: #f8f9fa;
+      }
+
+      .patients-table tbody tr:hover {
+        background-color: #e3f2fd !important;
+      }
+
+
+
+      @media (max-width: 768px) {
+        .dashboard-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
+        }
+
+        .stat-card h3 {
+          font-size: 2rem;
+        }
+
+        .search-filter-bar {
+          flex-direction: column;
+        }
+
+        .search-filter-bar input,
+        .search-filter-bar select {
+          width: 100%;
+        }
+      }
+    </style>
+
+    <link href="./css/sidebars.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/myStyle.css" />
+  </head>
+  <body>
+
+    <!-- Theme Switcher SVG Symbols -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+      </symbol>
+      <symbol id="home" viewBox="0 0 16 16">
+        <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z"/>
+      </symbol>
+      <symbol id="people-circle" viewBox="0 0 16 16">
+        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+        <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+      </symbol>
+    </svg>
+
+    <main>
+      <section class="w-100 dashboard-container" style="max-width: 100%; padding: 15px 20px;">
+        <%- include('partials/navbar', { 
+          activePage: 'dashboard', 
+          pageTitle: __('nav.dashboard'), 
+          pageSubtitle: __('dashboard.subtitle'),
+          pageIcon: 'speedometer2'
+        }) %>
+
+        <!-- Dashboard View -->
+        <div id="dashboardView">
+          <!-- Statistics Cards Row -->
+          <div class="row">
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card primary">
+                <div class="icon-wrapper">
+                  <i class="bi bi-people-fill"></i>
+                </div>
+                <h3><%= stats.totalPatients %></h3>
+                <p><%= __('dashboard.total_patients') %></p>
+                <div class="trend up">
+                  <i class="bi bi-arrow-up"></i> <%= stats.thisMonthPatients %> <%= __('dashboard.this_month') %>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card success">
+                <div class="icon-wrapper">
+                  <i class="bi bi-calendar-check"></i>
+                </div>
+                <h3><%= stats.todayPatients %></h3>
+                <p><%= __('dashboard.today_patients') %></p>
+                <div class="trend up">
+                  <i class="bi bi-arrow-up"></i> <%= stats.thisWeekPatients %> <%= __('dashboard.this_week') %>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card warning">
+                <div class="icon-wrapper">
+                  <i class="bi bi-hospital"></i>
+                </div>
+                <h3><%= Object.keys(departmentStats).length %></h3>
+                <p><%= __('dashboard.departments') %></p>
+                <div class="trend">
+                  <i class="bi bi-info-circle"></i> <%= __('dashboard.active_departments') %>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card info">
+                <div class="icon-wrapper">
+                  <i class="bi bi-heart-pulse"></i>
+                </div>
+                <h3><%= Object.keys(surgeonStats).length %></h3>
+                <p><%= __('dashboard.active_surgeons') %></p>
+                <div class="trend">
+                  <i class="bi bi-info-circle"></i> <%= assistants.length %> <%= __('dashboard.assistants') %>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="row mt-4">
+            <div class="col-xl-6 col-lg-6">
+              <div class="chart-card">
+                <h4><i class="bi bi-bar-chart-fill"></i> <%= __('dashboard.patient_by_department') %></h4>
+                <% if (Object.keys(departmentStats).length === 0) { %>
+                  <div class="text-center text-muted py-5">
+                    <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                    <p class="mt-3">No department data available yet</p>
+                  </div>
+                <% } else { %>
+                  <canvas id="departmentChart" style="max-height: 300px;"></canvas>
+                <% } %>
+              </div>
+            </div>
+
+            <div class="col-xl-6 col-lg-6">
+              <div class="chart-card">
+                <h4><i class="bi bi-pie-chart-fill"></i> <%= __('dashboard.patient_by_gender') %></h4>
+                <% if (Object.keys(genderStats).length === 0) { %>
+                  <div class="text-center text-muted py-5">
+                    <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                    <p class="mt-3">No gender data available yet</p>
+                  </div>
+                <% } else { %>
+                  <canvas id="genderChart" style="max-height: 300px;"></canvas>
+                <% } %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Staff Lists Row -->
+          <div class="row mt-4">
+            <div class="col-xl-4 col-lg-6">
+              <div class="staff-card">
+                <h4><i class="bi bi-person-badge"></i> <%= __('dashboard.top_surgeons') %></h4>
+                <div class="staff-card-content">
+                  <% const sortedSurgeons = Object.entries(surgeonStats).sort((a, b) => b[1] - a[1]).slice(0, 10); %>
+                  <% if (sortedSurgeons.length === 0) { %>
+                    <p class="text-muted text-center"><%= __('dashboard.no_data') %></p>
+                  <% } else { %>
+                    <% sortedSurgeons.forEach(([surgeon, count]) => { %>
+                      <div class="staff-item">
+                        <span class="staff-name"><i class="bi bi-person"></i> <%= surgeon %></span>
+                        <span class="staff-count"><%= count %> patients</span>
+                      </div>
+                    <% }); %>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6">
+              <div class="staff-card">
+                <h4><i class="bi bi-people"></i> <%= __('dashboard.assistant_surgeons') %></h4>
+                <div class="staff-card-content">
+                  <% if (assistants.length === 0) { %>
+                    <p class="text-muted text-center"><%= __('dashboard.no_data') %></p>
+                  <% } else { %>
+                    <% assistants.slice(0, 10).forEach(assistant => { %>
+                      <div class="staff-item">
+                        <span class="staff-name"><i class="bi bi-person-check"></i> <%= assistant %></span>
+                        <span class="staff-count"><%= __('common.active') %></span>
+                      </div>
+                    <% }); %>
+                    <% if (assistants.length > 10) { %>
+                      <p class="text-muted text-center mt-2"><small>+ <%= assistants.length - 10 %> more</small></p>
+                    <% } %>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6">
+              <div class="staff-card">
+                <h4><i class="bi bi-heart-pulse-fill"></i> <%= __('dashboard.anesthesiologists') %></h4>
+                <div class="staff-card-content">
+                  <% if (anesthesiologists.length === 0) { %>
+                    <p class="text-muted text-center"><%= __('dashboard.no_data') %></p>
+                  <% } else { %>
+                    <% Array.from(anesthesiologists).slice(0, 10).forEach(anesthesiologist => { %>
+                      <div class="staff-item">
+                        <span class="staff-name"><i class="bi bi-person-heart"></i> <%= anesthesiologist %></span>
+                        <span class="staff-count"><%= __('common.active') %></span>
+                      </div>
+                    <% }); %>
+                    <% if (anesthesiologists.length > 10) { %>
+                      <p class="text-muted text-center mt-2"><small>+ <%= anesthesiologists.length - 10 %> more</small></p>
+                    <% } %>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Patients -->
+          <div class="row mt-4">
+            <div class="col-12">
+              <div class="recent-patients">
+                <h4><i class="bi bi-clock-history"></i> <%= __('dashboard.recent_patients') %></h4>
+                <% if (recentPatients.length === 0) { %>
+                  <p class="text-muted text-center">No recent patients</p>
+                <% } else { %>
+                  <div class="table-responsive">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th><%= __('patient.patient_name') %></th>
+                          <th><%= __('patient.department') %></th>
+                          <th><%= __('patient.surgeon') %></th>
+                          <th><%= __('patient.date') %></th>
+                          <th><%= __('common.actions') %></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% recentPatients.forEach(patient => { %>
+                          <tr>
+                            <td><strong><%= patient.FirstName %> <%= patient.lastName %></strong></td>
+                            <td><span class="badge-dept bg-primary"><%= patient.Department || 'N/A' %></span></td>
+                            <td><%= patient.surgeon || 'N/A' %></td>
+                            <td><%= moment(patient.createdAt).format('MMM DD, YYYY') %></td>
+                            <td>
+                              <a href="/user/<%= patient._id %>" class="action-btn-mini action-btn-view" title="View">
+                                <i class="bi bi-eye"></i>
+                              </a>
+                              <a href="/edit/<%= patient._id %>" class="action-btn-mini action-btn-edit" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                              </a>
+                            </td>
+                          </tr>
+                        <% }); %>
+                      </tbody>
+                    </table>
+                  </div>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Patients View (Initially Hidden) -->
+        <div id="patientsView" style="display: none;">
+          <div class="all-patients-section">
+            <h4><i class="bi bi-people-fill"></i> <%= __('patient.patient_list') %> (<%= arr.length %>)</h4>
+            
+            <!-- Search and Filter Bar -->
+            <div class="search-filter-bar">
+              <input type="text" id="searchInput" placeholder="<%= __('patient.search_placeholder') %>" onkeyup="applySearch()">
+              <select id="Department" onchange="updateTableVisibility()">
+                <option value=""><%= __('patient.all_departments') %></option>
+                <option value="General Surgery">General Surgery</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="ENT">ENT (Ear, Nose & Throat)</option>
+                <option value="Urology">Urology</option>
+                <option value="Plastic Surgery">Plastic Surgery</option>
+                <option value="Neurosurgery">Neurosurgery</option>
+                <option value="OB/GYN">OB/GYN (Obstetrics & Gynecology)</option>
+                <option value="Cardiothoracic Surgery">Cardiothoracic Surgery</option>
+                <option value="Ophthalmology">Ophthalmology</option>
+                <option value="Cardiology">Cardiology (Cardiac Catheterization)</option>
+              </select>
+              <button class="btn btn-outline-danger" onclick="clearSearch()">
+                <i class="bi bi-x-circle"></i> <%= __('common.clear') %>
+              </button>
+            </div>
+
+            <!-- Patients Table -->
+            <% if (arr.length === 0) { %>
+              <p class="text-center text-muted"><%= __('patient.no_data') %></p>
+            <% } else { %>
+              <div class="table-responsive">
+                <table class="patients-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th><%= __('patient.full_name') %></th>
+                      <th><%= __('patient.department') %></th>
+                      <th><%= __('patient.surgeon') %></th>
+                      <th><%= __('patient.operation_type') %></th>
+                      <th><%= __('patient.diagnosis') %></th>
+                      <th><%= __('patient.date') %></th>
+                      <th><%= __('patient.file_number') %></th>
+                      <th><%= __('common.actions') %></th>
+                    </tr>
+                  </thead>
+                  <tbody id="patientBody">
+                    <% arr.forEach((item, index) => { %>
+                      <tr>
+                        <td><%= index + 1 %></td>
+                        <td><strong><%= item.FirstName %> <%= item.lastName %></strong></td>
+                        <td><%= item.Department || '—' %></td>
+                        <td><%= item.surgeon || '—' %></td>
+                        <td><%= item.TypeofOperation || '—' %></td>
+                        <td><%= item.diagnosis || '—' %></td>
+                        <td><%= moment(item.createdAt).format('YYYY/MM/DD') %></td>
+                        <td><%= item.fileNU || '—' %></td>
+                        <td>
+                          <a href="/user/<%= item._id %>" class="action-btn-mini action-btn-view" title="View">
+                            <i class="bi bi-eye"></i>
+                          </a>
+                          <a href="/edit/<%= item._id %>" class="action-btn-mini action-btn-edit" title="Edit">
+                            <i class="bi bi-pencil"></i>
+                          </a>
+                        </td>
+                      </tr>
+                    <% }); %>
+                  </tbody>
+                </table>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/sidebars.js"></script>
+    <script src="./js/main.js"></script>
+    
+    <!-- Load Chart.js locally -->
+    <script src="./js/chart.min.js"></script>
+
+    <script>
+      // View Toggle Function
+      function showView(view) {
+        const dashboardView = document.getElementById('dashboardView');
+        const patientsView = document.getElementById('patientsView');
+        const buttons = document.querySelectorAll('.view-toggle button');
+
+        if (view === 'dashboard') {
+          dashboardView.style.display = 'block';
+          patientsView.style.display = 'none';
+          buttons[0].classList.add('active');
+          buttons[1].classList.remove('active');
+        } else {
+          dashboardView.style.display = 'none';
+          patientsView.style.display = 'block';
+          buttons[0].classList.remove('active');
+          buttons[1].classList.add('active');
+        }
+      }
+
+      // Search and Filter Functions
+      function updateTableVisibility() {
+        const selectedDepartment = (document.getElementById('Department').value || '').trim().toLowerCase();
+        const searchValue = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+        const rows = document.querySelectorAll('#patientBody tr');
+
+        rows.forEach(row => {
+          const departmentCellText = (row.cells[2] && row.cells[2].textContent) ? row.cells[2].textContent : '';
+          const departmentCell = departmentCellText.trim().toLowerCase();
+          const rowText = (row.textContent || '').toLowerCase();
+
+          const deptMatch = selectedDepartment === '' || departmentCell.includes(selectedDepartment);
+          const textMatch = searchValue === '' || rowText.includes(searchValue);
+
+          row.style.display = (deptMatch && textMatch) ? '' : 'none';
+        });
+      }
+
+      function applySearch() {
+        updateTableVisibility();
+      }
+
+      function clearSearch() {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("Department").value = "";
+        updateTableVisibility();
+      }
+
+      // Initialize Charts after DOM and Chart.js are loaded
+      function initCharts() {
+        console.log('Initializing charts...');
+        console.log('Chart.js available:', typeof Chart !== 'undefined');
+
+        if (typeof Chart === 'undefined') {
+          console.error('Chart.js is not loaded!');
+          return;
+        }
+
+        // Department Chart
+        const departmentData = <%- JSON.stringify(departmentStats) %>;
+        console.log('Department data:', departmentData);
+        const deptLabels = Object.keys(departmentData);
+        const deptValues = Object.values(departmentData);
+
+        const deptCanvas = document.getElementById('departmentChart');
+        console.log('Department canvas found:', !!deptCanvas);
+        
+        if (deptCanvas && deptLabels.length > 0) {
+          try {
+            const ctxDept = deptCanvas.getContext('2d');
+            new Chart(ctxDept, {
+            type: 'bar',
+            data: {
+              labels: deptLabels,
+              datasets: [{
+                label: 'Patients',
+                data: deptValues,
+                backgroundColor: [
+                  'rgba(102, 126, 234, 0.8)',
+                  'rgba(118, 75, 162, 0.8)',
+                  'rgba(255, 99, 132, 0.8)',
+                  'rgba(54, 162, 235, 0.8)',
+                  'rgba(255, 206, 86, 0.8)',
+                  'rgba(75, 192, 192, 0.8)',
+                  'rgba(153, 102, 255, 0.8)',
+                  'rgba(255, 159, 64, 0.8)',
+                  'rgba(86, 171, 47, 0.8)',
+                  'rgba(234, 67, 53, 0.8)'
+                ],
+                borderColor: 'rgba(255, 255, 255, 1)',
+                borderWidth: 2,
+                borderRadius: 8
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                legend: {
+                  display: false
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  ticks: {
+                    stepSize: 1
+                  }
+                }
+              }
+            }
+          });
+          console.log('Department chart created successfully');
+          } catch (error) {
+            console.error('Error creating department chart:', error);
+          }
+        } else {
+          console.log('Skipping department chart - Canvas:', !!deptCanvas, 'Data length:', deptLabels.length);
+        }
+
+        // Gender Chart
+        const genderData = <%- JSON.stringify(genderStats) %>;
+        console.log('Gender data:', genderData);
+        const genderLabels = Object.keys(genderData);
+        const genderValues = Object.values(genderData);
+
+        const genderCanvas = document.getElementById('genderChart');
+        console.log('Gender canvas found:', !!genderCanvas);
+        
+        if (genderCanvas && genderLabels.length > 0) {
+          try {
+            const ctxGender = genderCanvas.getContext('2d');
+            new Chart(ctxGender, {
+            type: 'doughnut',
+            data: {
+              labels: genderLabels,
+              datasets: [{
+                data: genderValues,
+                backgroundColor: [
+                  'rgba(54, 162, 235, 0.8)',
+                  'rgba(255, 99, 132, 0.8)',
+                  'rgba(255, 206, 86, 0.8)'
+                ],
+                borderColor: 'rgba(255, 255, 255, 1)',
+                borderWidth: 3
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                legend: {
+                  position: 'bottom'
+                }
+              }
+            }
+          });
+          console.log('Gender chart created successfully');
+          } catch (error) {
+            console.error('Error creating gender chart:', error);
+          }
+        } else {
+          console.log('Skipping gender chart - Canvas:', !!genderCanvas, 'Data length:', genderLabels.length);
+        }
+      }
+
+      // Wait for Chart.js to load, then initialize
+      let chartLoadAttempts = 0;
+      function tryInitCharts() {
+        chartLoadAttempts++;
+        if (typeof Chart !== 'undefined') {
+          initCharts();
+        } else if (chartLoadAttempts < 20) {
+          console.log('Waiting for Chart.js to load... attempt', chartLoadAttempts);
+          setTimeout(tryInitCharts, 200);
+        } else {
+          console.error('Chart.js failed to load after 20 attempts');
+          // Show error message in chart containers
+          const deptCanvas = document.getElementById('departmentChart');
+          const genderCanvas = document.getElementById('genderChart');
+          if (deptCanvas) {
+            deptCanvas.parentElement.innerHTML = '<div class="text-center text-danger py-5"><i class="bi bi-exclamation-triangle" style="font-size: 3rem;"></i><p class="mt-3">Failed to load Chart.js library. Please check your internet connection.</p></div>';
+          }
+          if (genderCanvas) {
+            genderCanvas.parentElement.innerHTML = '<div class="text-center text-danger py-5"><i class="bi bi-exclamation-triangle" style="font-size: 3rem;"></i><p class="mt-3">Failed to load Chart.js library. Please check your internet connection.</p></div>';
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', tryInitCharts);
+      } else {
+        tryInitCharts();
+      }
+
+      // Prevent back button issues
+      window.history.pushState(null, null, window.location.href);
+      window.onpopstate = function () {
+        window.history.pushState(null, null, window.location.href);
+      };
+
+      // Check URL parameter to show specific view
+      const urlParams = new URLSearchParams(window.location.search);
+      const viewParam = urlParams.get('view');
+      if (viewParam === 'patients') {
+        showView('patients');
+      }
+    </script>
+  </body>
+</html>

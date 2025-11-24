@@ -1,0 +1,55 @@
+<!-- Main Navigation Bar -->
+<div class="dashboard-header">
+  <div>
+    <h1>
+      <i class="bi bi-<%= pageIcon || 'speedometer2' %>"></i> 
+      <%= pageTitle || 'Hospital Dashboard' %>
+    </h1>
+    <% if (typeof pageSubtitle !== 'undefined' && pageSubtitle) { %>
+      <p class="text-muted mb-0"><%= pageSubtitle %></p>
+    <% } %>
+  </div>
+  <div class="header-actions">
+    <% if (isRTL) { %>
+      <!-- RTL Order: Dashboard buttons (right) → Add Patient → Add Staff → Language → Logout (left) -->
+      <form action="/logout" method="POST" style="display: inline; margin-inline-start: 10px;">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="btn-add-patient" style="background: linear-gradient(135deg, #f85032 0%, #e73827 100%);">
+          <i class="bi bi-box-arrow-right"></i> <%= __('common.logout') %>
+        </button>
+      </form>
+      <%- include('languageSwitcher') %>
+      <a href="/staff/add" class="btn-add-patient" style="background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);">
+        <i class="bi bi-person-plus"></i> <%= __('nav.add_staff') %>
+      </a>
+      <a href="/user/add.html" class="btn-add-patient">
+        <i class="bi bi-plus-circle"></i> <%= __('nav.add_patient') %>
+      </a>
+      <div class="view-toggle" style="flex-direction: row;">
+        <button class="<%= activePage === 'dashboard' ? 'active' : '' %>" onclick="window.location.href='/H'"><%= __('nav.dashboard') %></button>
+        <button class="<%= activePage === 'patients' ? 'active' : '' %>" onclick="window.location.href='/H?view=patients'"><%= __('nav.all_patients') %></button>
+        <button class="<%= activePage === 'staff' ? 'active' : '' %>" onclick="window.location.href='/staff/all'"><%= __('nav.all_staff') %></button>
+      </div>
+    <% } else { %>
+      <!-- LTR Order: Dashboard buttons → Add Patient → Add Staff → Language → Logout -->
+      <div class="view-toggle">
+        <button class="<%= activePage === 'dashboard' ? 'active' : '' %>" onclick="window.location.href='/H'"><%= __('nav.dashboard') %></button>
+        <button class="<%= activePage === 'patients' ? 'active' : '' %>" onclick="window.location.href='/H?view=patients'"><%= __('nav.all_patients') %></button>
+        <button class="<%= activePage === 'staff' ? 'active' : '' %>" onclick="window.location.href='/staff/all'"><%= __('nav.all_staff') %></button>
+      </div>
+      <a href="/user/add.html" class="btn-add-patient">
+        <i class="bi bi-plus-circle"></i> <%= __('nav.add_patient') %>
+      </a>
+      <a href="/staff/add" class="btn-add-patient" style="background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);">
+        <i class="bi bi-person-plus"></i> <%= __('nav.add_staff') %>
+      </a>
+      <%- include('languageSwitcher') %>
+      <form action="/logout" method="POST" style="display: inline; margin-inline-start: 10px;">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="btn-add-patient" style="background: linear-gradient(135deg, #f85032 0%, #e73827 100%);">
+          <i class="bi bi-box-arrow-right"></i> <%= __('common.logout') %>
+        </button>
+      </form>
+    <% } %>
+  </div>
+</div>

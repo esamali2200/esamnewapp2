@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <script src="../js/color-modes.js"></script>
+    <link
+      rel="stylesheet"
+      href="../bootstrap-icons-1.10.5/font/bootstrap-icons.min.css"
+    />
+    <link rel="shortcut icon" href="../img/ali.png" type="image/x-icon">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta
+      name="author"
+      content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
+    />
+    <meta name="generator" content="Hugo 0.112.5" />
+    <title>Add Patient - Multi Step Form</title>
+
+    <link href="../css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+      body {
+        background-image: url('/img/Zlhospital-removebg-preview_processed.png');
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    margin: 10;
+        font-family: Arial, sans-serif;
+        color: white;
+      }
+
+      .wizard-container {
+        max-width: 900px;
+        margin: 20px auto;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        color: #333;
+      }
+
+      .wizard-header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #e0e0e0;
+      }
+
+      .wizard-header h2 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+      }
+
+      .progress-container {
+        margin-bottom: 30px;
+      }
+
+      .progress-steps {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .progress-steps::before {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: #e0e0e0;
+        z-index: 1;
+      }
+
+      .progress-bar-line {
+        position: absolute;
+        top: 20px;
+        left: 0;
+        height: 3px;
+        background: #007bff;
+        transition: width 0.3s ease;
+        z-index: 2;
+      }
+
+      .step-indicator {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+      }
+
+      .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e0e0e0;
+        color: #999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 10px;
+        transition: all 0.3s ease;
+        border: 3px solid #e0e0e0;
+      }
+
+      .step-indicator.active .step-circle {
+        background: #007bff;
+        color: white;
+        border-color: #007bff;
+      }
+
+      .step-indicator.completed .step-circle {
+        background: #28a745;
+        color: white;
+        border-color: #28a745;
+      }
+
+      .step-label {
+        font-size: 12px;
+        color: #666;
+        text-align: center;
+        font-weight: 500;
+      }
+
+      .step-indicator.active .step-label {
+        color: #007bff;
+        font-weight: bold;
+      }
+
+      .step-indicator.completed .step-label {
+        color: #28a745;
+      }
+
+      .wizard-step {
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .wizard-step.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .step-title {
+        font-size: 24px;
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #007bff;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 8px;
+      }
+
+      .form-control, .form-select {
+        border-radius: 8px;
+        border: 2px solid #e0e0e0;
+        padding: 10px 15px;
+        transition: all 0.3s ease;
+      }
+
+      .form-control:focus, .form-select:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+      }
+
+      .wizard-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #e0e0e0;
+      }
+
+      .btn-wizard {
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-wizard:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .step-summary {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        margin-top: 20px;
+        border-left: 4px solid #007bff;
+      }
+
+      .step-summary h5 {
+        color: #007bff;
+        margin-bottom: 10px;
+      }
+
+      /* Team sections styling */
+      .team-section {
+        margin-top: 25px;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        border-left: 4px solid #667eea;
+      }
+
+      .team-title {
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+      }
+
+      .team-title i {
+        margin-right: 8px;
+        color: #667eea;
+      }
+
+      /* Enhanced select styles for staff selection */
+      .form-select {
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+      }
+
+      .form-select option {
+        padding: 10px;
+      }
+
+      .text-muted {
+        font-size: 0.85rem;
+        font-weight: 400;
+      }
+
+      .form-label .text-muted {
+        font-weight: 400;
+      }
+
+      .form-label .text-danger {
+        font-weight: 600;
+      }
+
+      .bi-info-circle {
+        margin-right: 5px;
+      }
+
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+      .b-example-divider {
+        width: 100%;
+        height: 3rem;
+        background-color: rgba(0, 0, 0, 0.1);
+        border: solid rgba(0, 0, 0, 0.15);
+        border-width: 1px 0;
+        box-shadow: inset 0 0.5em 1.5em rgba(0, 0, 0, 0.1),
+          inset 0 0.125em 0.5em rgba(0, 0, 0, 0.15);
+      }
+
+      .b-example-vr {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 100vh;
+      }
+
+      .bi {
+        vertical-align: -0.125em;
+        fill: currentColor;
+      }
+
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .btn-bd-primary {
+        --bd-violet-bg: #712cf9;
+        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #6528e0;
+        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #5a23c8;
+        --bs-btn-active-border-color: #5a23c8;
+      }
+      .bd-mode-toggle {
+        z-index: 1500;
+      }
+    </style>
+
+    <link href="../css/sidebars.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/myStyle.css" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path
+          d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+        />
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z" />
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path
+          d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"
+        />
+        <path
+          d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"
+        />
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path
+          d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"
+        />
+      </symbol>
+    </svg>
+
+    <div
+      class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle"
+    >
+      <button
+        class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+        id="bd-theme"
+        type="button"
+        aria-expanded="false"
+        data-bs-toggle="dropdown"
+        aria-label="Toggle theme (auto)"
+      >
+        <svg class="bi my-1 theme-icon-active" width="1em" height="1em">
+          <use href="#circle-half"></use>
+        </svg>
+        <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+      </button>
+      <ul
+        class="dropdown-menu dropdown-menu-end shadow"
+        aria-labelledby="bd-theme-text"
+      >
+        <li>
+          <button
+            type="button"
+            class="dropdown-item d-flex align-items-center"
+            data-bs-theme-value="light"
+            aria-pressed="false"
+          >
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em">
+              <use href="#sun-fill"></use>
+            </svg>
+            Light
+            <svg class="bi ms-auto d-none" width="1em" height="1em">
+              <use href="#check2"></use>
+            </svg>
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="dropdown-item d-flex align-items-center"
+            data-bs-theme-value="dark"
+            aria-pressed="false"
+          >
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em">
+              <use href="#moon-stars-fill"></use>
+            </svg>
+            Dark
+            <svg class="bi ms-auto d-none" width="1em" height="1em">
+              <use href="#check2"></use>
+            </svg>
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="dropdown-item d-flex align-items-center active"
+            data-bs-theme-value="auto"
+            aria-pressed="true"
+          >
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em">
+              <use href="#circle-half"></use>
+            </svg>
+            Auto
+            <svg class="bi ms-auto d-none" width="1em" height="1em">
+              <use href="#check2"></use>
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <symbol id="home" viewBox="0 0 16 16">
+        <path
+          d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z"
+        />
+      </symbol>
+
+      <symbol id="people-circle" viewBox="0 0 16 16">
+        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+        <path
+          fill-rule="evenodd"
+          d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"
+        />
+      </symbol>
+    </svg>
+
+    <main>
+      <section class="w-100">
+        <nav class="navbar bg-body-tertiary" style="box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;">
+          <div class="container-fluid">
+            <a href="/H" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+            <a class="navbar-brand fw-medium fs-3 mb-0">
+              <img src="/img/Zlhospital-removebg-preview_processed.png" alt="Hospital Logo" width="60" height="60" class="d-inline-block align-middle me-2" />
+              Zliten Medical Center
+            </a>
+            <form action="/logout" method="POST" style="display: inline;">
+              <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+              <button type="submit" class="btn btn-outline-danger">
+                <i class="bi bi-box-arrow-right"></i> Logout
+              </button>
+            </form>
+          </div>
+        </nav>
+
+        <div class="wizard-container">
+          <div class="wizard-header">
+            <h2><i class="bi bi-person-plus"></i> Add New Patient</h2>
+            <p class="text-muted">Please fill in all the required information step by step</p>
+          </div>
+
+          <!-- Progress Steps -->
+          <div class="progress-container">
+            <div class="progress-steps">
+              <div class="progress-bar-line" id="progressBar"></div>
+              <div class="step-indicator active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Patient Info</div>
+              </div>
+              <div class="step-indicator" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Operation Info</div>
+          </div>
+              <div class="step-indicator" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Medical Staff</div>
+              </div>
+          </div>
+          </div>
+
+          <form action="/user/add/html" method="post" id="patientForm">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <!-- Step 1: Patient Information -->
+            <div class="wizard-step active" id="step1">
+              <h3 class="step-title"><i class="bi bi-person"></i> Patient Information</h3>
+              <div class="row g-3">
+          <div class="col-md-6">
+                  <label for="inputfirstName4" class="form-label">First Name <span class="text-danger">*</span></label>
+                  <input name="FirstName" placeholder="Ali..." type="text" class="form-control" id="inputfirstName4" required />
+          </div>
+          <div class="col-md-6">
+                  <label for="inputlastName4" class="form-label">Last Name <span class="text-danger">*</span></label>
+                  <input name="lastName" placeholder="Hassan..." type="text" class="form-control" id="inputlastName4" required />
+          </div>
+          <div class="col-md-6">
+                  <label for="inputtele4" class="form-label">Telephone</label>
+                  <input name="mobileNumber" placeholder="011987899" type="number" class="form-control" id="inputtele4" />
+          </div>
+          <div class="col-md-6">
+                  <label for="inputage4" class="form-label">Age</label>
+                  <input name="age" placeholder="Your Age: ..." type="number" class="form-control" id="inputage4" />
+          </div>
+          <div class="col-md-6">
+                  <label for="inputGender" class="form-label">Gender</label>
+                  <select name="gender" id="inputGender" class="form-select">
+                    <option selected hidden disabled>Choose here ...</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                  </select>
+          </div>
+          <div class="col-md-6">
+                  <label for="inputCountry" class="form-label">Country</label>
+                  <select name="country" id="inputCountry" class="form-select">
+                    <option selected hidden disabled>Choose here ...</option>
+                    <option>Morocco</option>
+                    <option>Egypt</option>
+                    <option>Algeria</option>
+                    <option>Bahrain</option>
+                    <option>Comoros</option>
+                    <option>Djibouti</option>
+                    <option>Iraq</option>
+                    <option>Jordan</option>
+                    <option>Kuwait</option>
+                    <option>Lebanon</option>
+                    <option>Libya</option>
+                    <option>Mauritania</option>
+                    <option>Oman</option>
+                    <option>Palestine</option>
+                    <option>Qatar</option>
+                    <option>Saudi Arabia</option>
+                    <option>Somalia</option>
+                    <option>Sudan</option>
+                    <option>Syria</option>
+                    <option>Tunisia</option>
+                    <option>United Arab Emirates</option>
+                    <option>Yemen</option>
+                  </select>
+          </div>
+          <div class="col-md-6">
+                  <label for="inputaddress" class="form-label">Address</label>
+                  <input name="address" placeholder="address" type="text" class="form-control" id="inputaddress" />
+          </div>
+          <div class="col-md-6">
+                  <label for="inputbloodType" class="form-label">Blood Type</label>
+                  <select class="form-select" id="inputbloodType" name="bloodType">
+                    <option value="" disabled selected>Select blood type</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="inputfileNU" class="form-label">File Number</label>
+                  <input name="fileNU" placeholder="file number: ..." type="number" class="form-control" id="inputfileNU" />
+                </div>
+                <div class="col-md-6">
+                  <label for="inputAdmissionDate" class="form-label">Admission Date</label>
+                  <input type="date" name="AdmissionDate" id="inputAdmissionDate" class="form-control" />
+                </div>
+              </div>
+              <div class="wizard-buttons">
+                <div></div>
+                <button type="button" class="btn btn-primary btn-wizard" onclick="nextStep()">Next <i class="bi bi-arrow-right"></i></button>
+              </div>
+          </div>
+
+            <!-- Step 2: Operation Information -->
+            <div class="wizard-step" id="step2">
+              <h3 class="step-title"><i class="bi bi-hospital"></i> Operation Information</h3>
+              <div class="row g-3">
+          <div class="col-md-6">
+                  <label for="inputDepartment" class="form-label">Department <span class="text-danger">*</span></label>
+            <select class="form-select" id="inputDepartment" name="Department" required>
+                <option value="" disabled selected>Select Department</option>
+                <option value="General Surgery">General Surgery</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="ENT">ENT (Ear, Nose & Throat)</option>
+                <option value="Urology">Urology</option>
+                <option value="Plastic Surgery">Plastic Surgery</option>
+                <option value="Neurosurgery">Neurosurgery</option>
+                <option value="OB/GYN">OB/GYN (Obstetrics & Gynecology)</option>
+                <option value="Cardiothoracic Surgery">Cardiothoracic Surgery</option>
+                <option value="Ophthalmology">Ophthalmology</option>
+                <option value="Cardiology">Cardiology (Cardiac Catheterization)</option>
+            </select>
+        </div>
+            <div class="col-md-6">
+                  <label for="inputTypeofOperation" class="form-label">Type of Operation</label>
+                  <input name="TypeofOperation" placeholder="Type of Operation" type="text" class="form-control" id="inputTypeofOperation" />
+                </div>
+                <div class="col-12">
+                  <label for="diagnosis" class="form-label">Diagnosis</label>
+                  <textarea class="form-control" id="diagnosis" name="diagnosis" rows="4" placeholder="Enter diagnosis details..."></textarea>
+                </div>
+                <div class="col-12">
+                  <label for="notes" class="form-label">Notes</label>
+                  <textarea class="form-control" id="notes" name="notes" rows="4" placeholder="Enter any additional notes..."></textarea>
+            </div>
+          </div>
+              <div class="wizard-buttons">
+                <button type="button" class="btn btn-secondary btn-wizard" onclick="prevStep()"><i class="bi bi-arrow-left"></i> Previous</button>
+                <button type="button" class="btn btn-primary btn-wizard" onclick="nextStep()">Next <i class="bi bi-arrow-right"></i></button>
+            </div>
+            </div>
+            
+            <!-- Step 3: Medical Staff -->
+            <div class="wizard-step" id="step3">
+              <h3 class="step-title"><i class="bi bi-people"></i> Medical Staff</h3>
+              <p class="text-muted mb-3"><small><i class="bi bi-info-circle"></i> Select from existing staff or type a new name. All fields optional unless marked required by your hospital policy.</small></p>
+              
+              <!-- Surgical Team -->
+              <div class="team-section">
+                <h5 class="team-title"><i class="bi bi-scissors"></i> Surgical Team</h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="inputsurgeon" class="form-label">Primary Surgeon <span class="text-danger">*</span></label>
+                    <select name="surgeon" class="form-select" id="inputsurgeon" required>
+                      <option value="">-- Select Surgeon --</option>
+                      <% if (typeof surgeons !== 'undefined' && surgeons.length > 0) { %>
+                        <% surgeons.forEach(surgeon => { %>
+                          <option value="Dr. <%= surgeon.firstName %> <%= surgeon.lastName %>">Dr. <%= surgeon.firstName %> <%= surgeon.lastName %> - <%= surgeon.department %><% if (surgeon.specialization) { %> (<%= surgeon.specialization %>)<% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputsurgeonAssistent1" class="form-label">Assistant Surgeon 1 <span class="text-muted">(Optional)</span></label>
+                    <select name="surgeonAssistent1" class="form-select" id="inputsurgeonAssistent1">
+                      <option value="">-- Select Assistant Surgeon --</option>
+                      <% if (typeof assistants !== 'undefined' && assistants.length > 0) { %>
+                        <% assistants.forEach(assistant => { %>
+                          <option value="Dr. <%= assistant.firstName %> <%= assistant.lastName %>">Dr. <%= assistant.firstName %> <%= assistant.lastName %> - <%= assistant.department %><% if (assistant.specialization) { %> (<%= assistant.specialization %>)<% } %></option>
+                        <% }); %>
+                      <% } %>
+                      <% if (typeof allDoctors !== 'undefined' && allDoctors.length > 0) { %>
+                        <% allDoctors.forEach(doc => { %>
+                          <option value="Dr. <%= doc.firstName %> <%= doc.lastName %>">Dr. <%= doc.firstName %> <%= doc.lastName %> - <%= doc.department %><% if (doc.specialization) { %> (<%= doc.specialization %>)<% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputsurgeonAssistent2" class="form-label">Assistant Surgeon 2 <span class="text-muted">(Optional)</span></label>
+                    <select name="surgeonAssistent2" class="form-select" id="inputsurgeonAssistent2">
+                      <option value="">-- Select Assistant Surgeon --</option>
+                      <% if (typeof assistants !== 'undefined' && assistants.length > 0) { %>
+                        <% assistants.forEach(assistant => { %>
+                          <option value="Dr. <%= assistant.firstName %> <%= assistant.lastName %>">Dr. <%= assistant.firstName %> <%= assistant.lastName %> - <%= assistant.department %><% if (assistant.specialization) { %> (<%= assistant.specialization %>)<% } %></option>
+                        <% }); %>
+                      <% } %>
+                      <% if (typeof allDoctors !== 'undefined' && allDoctors.length > 0) { %>
+                        <% allDoctors.forEach(doc => { %>
+                          <option value="Dr. <%= doc.firstName %> <%= doc.lastName %>">Dr. <%= doc.firstName %> <%= doc.lastName %> - <%= doc.department %><% if (doc.specialization) { %> (<%= doc.specialization %>)<% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputsurgeonAssistent3" class="form-label">Surgical Resident / Fellow <span class="text-muted">(Optional)</span></label>
+                    <select name="surgeonAssistent3" class="form-select" id="inputsurgeonAssistent3">
+                      <option value="">-- Select Resident/Fellow --</option>
+                      <% if (typeof residents !== 'undefined' && residents.length > 0) { %>
+                        <% residents.forEach(resident => { %>
+                          <option value="Dr. <%= resident.firstName %> <%= resident.lastName %>">Dr. <%= resident.firstName %> <%= resident.lastName %> - <%= resident.department %><% if (resident.specialization) { %> (<%= resident.specialization %>)<% } %></option>
+                        <% }); %>
+                      <% } %>
+                      <% if (typeof allDoctors !== 'undefined' && allDoctors.length > 0) { %>
+                        <% allDoctors.forEach(doc => { %>
+                          <option value="Dr. <%= doc.firstName %> <%= doc.lastName %>">Dr. <%= doc.firstName %> <%= doc.lastName %> - <%= doc.department %><% if (doc.specialization) { %> (<%= doc.specialization %>)<% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Anesthesia Team -->
+              <div class="team-section">
+                <h5 class="team-title"><i class="bi bi-heart-pulse"></i> Anesthesia Team</h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="inputtypeOfAnasthesia" class="form-label">Type of Anesthesia <span class="text-danger">*</span></label>
+                    <select name="TypeOfAnasthesia" class="form-select" id="inputtypeOfAnasthesia" required>
+                      <option value="">-- Select Anesthesia Type --</option>
+                      <option value="General Anesthesia">General Anesthesia</option>
+                      <option value="Spinal Anesthesia">Spinal Anesthesia</option>
+                      <option value="Epidural Anesthesia">Epidural Anesthesia</option>
+                      <option value="Local Anesthesia">Local Anesthesia</option>
+                      <option value="Regional Anesthesia">Regional Anesthesia</option>
+                      <option value="Sedation">Sedation</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputAnasthesiologist1" class="form-label">Anesthesiologist <span class="text-danger">*</span></label>
+                    <select name="Anasthesiologist1" class="form-select" id="inputAnasthesiologist1" required>
+                      <option value="">-- Select Anesthesiologist --</option>
+                      <% if (typeof anesthesiologists !== 'undefined' && anesthesiologists.length > 0) { %>
+                        <% anesthesiologists.forEach(anesth => { %>
+                          <option value="Dr. <%= anesth.firstName %> <%= anesth.lastName %>">Dr. <%= anesth.firstName %> <%= anesth.lastName %><% if (anesth.specialization) { %> - <%= anesth.specialization %><% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputAnasthesiologist2" class="form-label">Assistant Anesthesiologist <span class="text-muted">(Optional)</span></label>
+                    <select name="Anasthesiologist2" class="form-select" id="inputAnasthesiologist2">
+                      <option value="">-- Select Assistant Anesthesiologist --</option>
+                      <% if (typeof anesthesiologists !== 'undefined' && anesthesiologists.length > 0) { %>
+                        <% anesthesiologists.forEach(anesth => { %>
+                          <option value="Dr. <%= anesth.firstName %> <%= anesth.lastName %>">Dr. <%= anesth.firstName %> <%= anesth.lastName %><% if (anesth.specialization) { %> - <%= anesth.specialization %><% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputAnasthesiaTechnia" class="form-label">Anesthesia Technician <span class="text-muted">(Optional)</span></label>
+                    <select name="AnasthesiaTechnia" class="form-select" id="inputAnasthesiaTechnia">
+                      <option value="">-- Select Technician --</option>
+                      <% if (typeof technicians !== 'undefined' && technicians.length > 0) { %>
+                        <% technicians.forEach(tech => { %>
+                          <option value="<%= tech.firstName %> <%= tech.lastName %>"><%= tech.firstName %> <%= tech.lastName %><% if (tech.department) { %> - <%= tech.department %><% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Nursing Team -->
+              <div class="team-section">
+                <h5 class="team-title"><i class="bi bi-heart"></i> Nursing Team</h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="inputScrub1" class="form-label">Scrub Nurse <span class="text-danger">*</span></label>
+                    <select name="Scrub1" class="form-select" id="inputScrub1" required>
+                      <option value="">-- Select Scrub Nurse --</option>
+                      <% if (typeof nurses !== 'undefined' && nurses.length > 0) { %>
+                        <% nurses.forEach(nurse => { %>
+                          <option value="<%= nurse.firstName %> <%= nurse.lastName %>"><%= nurse.firstName %> <%= nurse.lastName %><% if (nurse.department) { %> - <%= nurse.department %><% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputCirculatingNurse" class="form-label">Circulating Nurse <span class="text-muted">(Optional)</span></label>
+                    <select name="circulatingNurse" class="form-select" id="inputCirculatingNurse">
+                      <option value="">-- Select Circulating Nurse --</option>
+                      <% if (typeof nurses !== 'undefined' && nurses.length > 0) { %>
+                        <% nurses.forEach(nurse => { %>
+                          <option value="<%= nurse.firstName %> <%= nurse.lastName %>"><%= nurse.firstName %> <%= nurse.lastName %><% if (nurse.department) { %> - <%= nurse.department %><% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputScrub2" class="form-label">Scrub Nurse Assistant <span class="text-muted">(Optional)</span></label>
+                    <select name="Scrub2" class="form-select" id="inputScrub2">
+                      <option value="">-- Select Scrub Nurse Assistant --</option>
+                      <% if (typeof nurses !== 'undefined' && nurses.length > 0) { %>
+                        <% nurses.forEach(nurse => { %>
+                          <option value="<%= nurse.firstName %> <%= nurse.lastName %>"><%= nurse.firstName %> <%= nurse.lastName %><% if (nurse.department) { %> - <%= nurse.department %><% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Support Staff -->
+              <div class="team-section">
+                <h5 class="team-title"><i class="bi bi-gear"></i> Support Staff <span class="text-muted">(Optional)</span></h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="inputPerfusionist" class="form-label">Perfusionist <span class="text-muted">(If cardiac surgery)</span></label>
+                    <select name="perfusionist" class="form-select" id="inputPerfusionist">
+                      <option value="">-- Select Perfusionist --</option>
+                      <% if (typeof technicians !== 'undefined' && technicians.length > 0) { %>
+                        <% technicians.filter(t => t.specialization && t.specialization.toLowerCase().includes('perfusion')).forEach(tech => { %>
+                          <option value="<%= tech.firstName %> <%= tech.lastName %>"><%= tech.firstName %> <%= tech.lastName %> - <%= tech.specialization %></option>
+                        <% }); %>
+                      <% } %>
+                      <% if (typeof allStaff !== 'undefined' && allStaff.length > 0) { %>
+                        <% allStaff.filter(s => s.specialization && s.specialization.toLowerCase().includes('perfusion')).forEach(staff => { %>
+                          <option value="<%= staff.firstName %> <%= staff.lastName %>"><%= staff.firstName %> <%= staff.lastName %> - <%= staff.staffType %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputRadiologyTech" class="form-label">Radiology Technician <span class="text-muted">(If imaging used)</span></label>
+                    <select name="radiologyTech" class="form-select" id="inputRadiologyTech">
+                      <option value="">-- Select Radiology Technician --</option>
+                      <% if (typeof technicians !== 'undefined' && technicians.length > 0) { %>
+                        <% technicians.filter(t => !t.specialization || t.specialization.toLowerCase().includes('radiology') || t.department === 'Radiology').forEach(tech => { %>
+                          <option value="<%= tech.firstName %> <%= tech.lastName %>"><%= tech.firstName %> <%= tech.lastName %><% if (tech.department) { %> - <%= tech.department %><% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputORTech" class="form-label">Operating Room Technician (ORT) <span class="text-muted">(Optional)</span></label>
+                    <select name="orTech" class="form-select" id="inputORTech">
+                      <option value="">-- Select OR Technician --</option>
+                      <% if (typeof technicians !== 'undefined' && technicians.length > 0) { %>
+                        <% technicians.forEach(tech => { %>
+                          <option value="<%= tech.firstName %> <%= tech.lastName %>"><%= tech.firstName %> <%= tech.lastName %><% if (tech.specialization) { %> - <%= tech.specialization %><% } %></option>
+                        <% }); %>
+                      <% } %>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="wizard-buttons">
+                <button type="button" class="btn btn-secondary btn-wizard" onclick="prevStep()"><i class="bi bi-arrow-left"></i> Previous</button>
+                <button type="submit" class="btn btn-success btn-wizard"><i class="bi bi-check-circle"></i> Submit Patient</button>
+              </div>
+            </div>
+          </form>
+          </div>
+      </section>
+    </main>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/sidebars.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+      let currentStep = 1;
+      const totalSteps = 3;
+
+      function updateProgress() {
+        // Update progress bar
+        const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+
+        // Update step indicators
+        document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+          const stepNum = index + 1;
+          indicator.classList.remove('active', 'completed');
+          if (stepNum < currentStep) {
+            indicator.classList.add('completed');
+            indicator.querySelector('.step-circle').innerHTML = '<i class="bi bi-check"></i>';
+          } else if (stepNum === currentStep) {
+            indicator.classList.add('active');
+            indicator.querySelector('.step-circle').innerHTML = stepNum;
+          } else {
+            indicator.querySelector('.step-circle').innerHTML = stepNum;
+          }
+        });
+      }
+
+      function showStep(step) {
+        // Hide all steps
+        document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
+        
+        // Show current step
+        document.getElementById('step' + step).classList.add('active');
+        
+        currentStep = step;
+        updateProgress();
+      }
+
+      function nextStep() {
+        // Validate current step
+        const currentStepElement = document.getElementById('step' + currentStep);
+        const requiredFields = currentStepElement.querySelectorAll('[required]');
+        let isValid = true;
+
+        requiredFields.forEach(field => {
+          if (!field.value.trim()) {
+            isValid = false;
+            field.classList.add('is-invalid');
+          } else {
+            field.classList.remove('is-invalid');
+          }
+        });
+
+        if (!isValid) {
+          alert('Please fill in all required fields before proceeding.');
+          return;
+        }
+
+        if (currentStep < totalSteps) {
+          showStep(currentStep + 1);
+        }
+      }
+
+      function prevStep() {
+        if (currentStep > 1) {
+          showStep(currentStep - 1);
+        }
+      }
+
+      // Initialize
+      updateProgress();
+
+      // Allow clicking on step indicators to navigate (optional)
+      document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+          const targetStep = index + 1;
+          if (targetStep <= currentStep) {
+            showStep(targetStep);
+          }
+        });
+        indicator.style.cursor = 'pointer';
+      });
+    </script>
+  </body>
+</html>
