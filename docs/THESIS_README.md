@@ -554,7 +554,7 @@ The project structure supports adding:
 - [ ] Change default admin credentials
 - [ ] Configure MongoDB Atlas production cluster
 - [ ] Set up IP whitelist for database access
-- [ ] Enable HTTPS/SSL certificates
+- [ ] Enable HTTPS/SSL certificatesnpm s
 - [ ] Configure CORS for production domain
 
 #### 2. Security Hardening

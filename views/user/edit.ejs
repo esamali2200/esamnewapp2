@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="auto">
+<html lang="<%= currentLanguage %>" data-bs-theme="auto" dir="<%= isRTL ? 'rtl' : 'ltr' %>">
   <head>
     <script src="../js/color-modes.js"></script>
     <link
@@ -16,25 +16,161 @@
       content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
     />
     <meta name="generator" content="Hugo 0.112.5" />
-    <title>Edit Patient - Multi Step Form</title>
+    <title><%= __('patient.edit_patient') %> - <%= __('common.hospital_name') %></title>
 
     <link href="../css/bootstrap.min.css" rel="stylesheet" />
 
     <style>
       body {
-        background-image: url('/img/Zlhospital-removebg-preview_processed.png');
-        background-size: contain;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-     margin: 10;
-        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding-top: 20px;
+      }
+
+      /* Header Styles from Navbar Partial */
+      .dashboard-header {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 20px 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .dashboard-header h1 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin: 0;
+        font-size: 1.8rem;
+      }
+
+      .dashboard-header .header-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .btn-add-patient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-add-patient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        color: white;
+      }
+
+      .view-toggle {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 4px;
+        display: inline-flex;
+        gap: 4px;
+      }
+
+      .view-toggle button {
+        padding: 8px 16px;
+        border: none;
+        background: transparent;
+        border-radius: 6px;
+        font-weight: 600;
+        color: #6c757d;
+        transition: all 0.2s ease;
+        cursor: pointer;
+      }
+
+      .view-toggle button.active {
+        background: white;
+        color: #667eea;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* RTL Support */
+      [dir="rtl"] .view-toggle {
+        flex-direction: row-reverse;
+      }
+
+      [dir="rtl"] .header-actions {
+        flex-direction: row-reverse;
+      }
+
+      [dir="rtl"] .dashboard-header h1 {
+        text-align: right;
+      }
+
+      [dir="rtl"] .wizard-header h2 {
+        text-align: right;
+      }
+
+      [dir="rtl"] .wizard-step-icon {
+        margin-right: 0;
+        margin-left: 1rem;
+      }
+
+      [dir="rtl"] .form-label {
+        text-align: right;
+      }
+
+      /* Language Switcher Styles */
+      .language-switcher-compact {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 8px;
+        margin: 0 5px;
+      }
+      
+      .language-switcher-compact .lang-btn {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+      }
+      
+      .language-switcher-compact .lang-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      
+      .language-switcher-compact .lang-btn.active {
+        background: rgba(255, 255, 255, 0.3);
+        pointer-events: none;
+      }
+      
+      .language-switcher-compact .lang-divider {
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 300;
+      }
+
+      .main-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 1rem 2rem;
       }
 
       .wizard-container {
         max-width: 900px;
-        margin: 20px auto;
+        margin: 0 auto;
         background: rgba(255, 255, 255, 0.95);
         border-radius: 15px;
         padding: 30px;
@@ -210,91 +346,41 @@
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
       }
 
-      .breadcrumb-info {
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 10px;
-        padding: 15px 20px;
-        margin: 20px auto;
-        max-width: 900px;
-        color: #333;
- }
- 
-       .bd-placeholder-img {
-         font-size: 1.125rem;
-         text-anchor: middle;
-         -webkit-user-select: none;
-         -moz-user-select: none;
-         user-select: none;
-       }
- 
-       @media (min-width: 768px) {
-         .bd-placeholder-img-lg {
-           font-size: 3.5rem;
-         }
-       }
- 
-       .b-example-divider {
-         width: 100%;
-         height: 3rem;
-         background-color: rgba(0, 0, 0, 0.1);
-         border: solid rgba(0, 0, 0, 0.15);
-         border-width: 1px 0;
-         box-shadow: inset 0 0.5em 1.5em rgba(0, 0, 0, 0.1),
-           inset 0 0.125em 0.5em rgba(0, 0, 0, 0.15);
-       }
- 
-       .b-example-vr {
-         flex-shrink: 0;
-         width: 1.5rem;
-         height: 100vh;
-       }
- 
-       .bi {
-         vertical-align: -0.125em;
-         fill: currentColor;
-       }
- 
-       .nav-scroller {
-         position: relative;
-         z-index: 2;
-         height: 2.75rem;
-         overflow-y: hidden;
-       }
- 
-       .nav-scroller .nav {
-         display: flex;
-         flex-wrap: nowrap;
-         padding-bottom: 1rem;
-         margin-top: -1px;
-         overflow-x: auto;
-         text-align: center;
-         white-space: nowrap;
-         -webkit-overflow-scrolling: touch;
-       }
- 
-       .btn-bd-primary {
-         --bd-violet-bg: #712cf9;
-         --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
- 
-         --bs-btn-font-weight: 600;
-         --bs-btn-color: var(--bs-white);
-         --bs-btn-bg: var(--bd-violet-bg);
-         --bs-btn-border-color: var(--bd-violet-bg);
-         --bs-btn-hover-color: var(--bs-white);
-         --bs-btn-hover-bg: #6528e0;
-         --bs-btn-hover-border-color: #6528e0;
-         --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-         --bs-btn-active-color: var(--bs-btn-hover-color);
-         --bs-btn-active-bg: #5a23c8;
-         --bs-btn-active-border-color: #5a23c8;
-       }
-       .bd-mode-toggle {
-         z-index: 1500;
-       }
- </style>
-    
-    <link href="../css/sidebars.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/myStyle.css" />
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+      .bd-mode-toggle {
+        z-index: 1500;
+      }
+
+      .btn-bd-primary {
+        --bd-violet-bg: #667eea;
+        --bd-violet-rgb: 102, 126, 234;
+
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #5568d3;
+        --bs-btn-hover-border-color: #5568d3;
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #4451b8;
+        --bs-btn-active-border-color: #4451b8;
+      }
+    </style>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -392,118 +478,21 @@
       </ul>
     </div>
 
-    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
-      <symbol id="home" viewBox="0 0 16 16">
-        <path
-          d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z"
-        />
-      </symbol>
-
-      <symbol id="people-circle" viewBox="0 0 16 16">
-        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
-        <path
-          fill-rule="evenodd"
-          d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"
-        />
-      </symbol>
-    </svg>
-
-    <main class="d-flex flex-nowrap">
-      <div
-      id="sidebarId"
-      class="position-relative d-flex flex-column flex-shrink-0 p-3 text-bg-dark sidebar"
-    >
-      <span style="right: 10px; top: 2px" class="position-absolute">
-        <button class="btn" onclick="toggleSidebar()">
-          <i class="bi bi-x-circle"></i>
-        </button>
-      </span>
-
-      <a
-        href="/H"
-        class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none"
-      >
-        <i class="bi bi-lightning-charge"></i>
-        <span class="fs-4 sidebar-text">Sidebar</span>
-      </a>
-      <hr />
-      <ul class="nav nav-pills flex-column mb-auto">
-        <li class="nav-item">
-          <a href="/H" class="nav-link text-white" aria-current="page">
-            <svg class="bi pe-none me-2" width="16" height="16">
-              <use xlink:href="#home" />
-            </svg>
-            <span class="sidebar-text"> Home </span>
-          </a>
-        </li>
-       
-        <li>
-          <a href="../user/add.html" class="nav-link text-white">
-            <svg class="bi pe-none me-2" width="16" height="16">
-              <use xlink:href="#people-circle" />
-            </svg>
-            <span class="sidebar-text"> Add patients </span>
-          </a>
-        </li>
-      </ul>
-      <hr />
-      <div class="dropdown">
-        <a
-          href="#"
-          class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
-          data-bs-toggle="dropdown"
-          aria-expanded="false"
-        >
-          <img
-            src="./img/me.JPG"
-            alt=""
-            width="32"
-            height="32"
-            class="rounded-circle me-2"
-          />
-          <strong class="sidebar-text">Ali Hassan</strong>
-        </a>
-        <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-          <li><a class="dropdown-item" href="#">New project...</a></li>
-          <li><a class="dropdown-item" href="#">Settings</a></li>
-          <li><a class="dropdown-item" href="#">Profile</a></li>
-          <li><hr class="dropdown-divider" /></li>
-          <li><a class="dropdown-item" href="/">Sign out</a></li>
-        </ul>
-      </div>
-    </div>
-
-      <div class="b-example-divider b-example-vr"></div>
-
-      <section class="w-100">
-        <nav class="navbar bg-body-tertiary">
-          <div
-            class="container-fluid justify-content-center justify-content-md-between"
-          >
-          <img src="/img/Zlhospital-removebg-preview_processed.png" alt="Example Image" width="90" height="90" />
-
-            <a class="navbar-brand fw-medium fs-3 mb-1 mb-md-0">Zliten Medical Center</a>
-
-            <img src="/img/Zlhospital-removebg-preview_processed.png" alt="Example Image" width="90" height="90" />
-          </div>
-        </nav>
-
-        <div class="breadcrumb-info">
-          <nav aria-label="breadcrumb">
-            <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="/H">Home</a></li>
-            <li class="breadcrumb-item active" aria-current="page">
-                Editing: <%= obj.FirstName %> <%= obj.lastName %>
-            </li>
-          </ol>
-        </nav>
-          <p class="mb-0 mt-2"><span class="fw-medium">Patient ID:</span> <%= obj._id %></p>
-        </div>
+    <!-- Main Content -->
+    <div class="main-container">
+      <!-- Include Navbar Partial -->
+      <%- include('../partials/navbar', { 
+        pageTitle: 'Edit: ' + obj.FirstName + ' ' + obj.lastName,
+        pageIcon: 'pencil-square',
+        pageSubtitle: 'Patient ID: ' + obj._id,
+        activePage: 'patients',
+        csrfToken: csrfToken
+      }) %>
         
-        <div class="wizard-container">
+      <div class="wizard-container">
           <div class="wizard-header">
-            <h2><i class="bi bi-pencil-square"></i> Edit Patient Information</h2>
-            <p class="text-muted">Update patient information step by step</p>
+            <h2><i class="bi bi-pencil-square"></i> <%= __('patient.edit_patient') %></h2>
+            <p class="text-muted"><%= __('patient.update_patient') %></p>
           </div>
     
           <!-- Progress Steps -->
@@ -512,15 +501,15 @@
               <div class="progress-bar-line" id="progressBar"></div>
               <div class="step-indicator active" data-step="1">
                 <div class="step-circle">1</div>
-                <div class="step-label">Patient Info</div>
+                <div class="step-label"><%= __('patient.personal_info') %></div>
           </div>
               <div class="step-indicator" data-step="2">
                 <div class="step-circle">2</div>
-                <div class="step-label">Operation Info</div>
+                <div class="step-label"><%= __('patient.medical_info') %></div>
           </div>
               <div class="step-indicator" data-step="3">
                 <div class="step-circle">3</div>
-                <div class="step-label">Medical Staff</div>
+                <div class="step-label"><%= __('patient.medical_staff') %></div>
           </div>
           </div>
           </div>
@@ -530,36 +519,36 @@
 
             <!-- Step 1: Patient Information -->
             <div class="wizard-step active" id="step1">
-              <h3 class="step-title"><i class="bi bi-person"></i> Patient Information</h3>
+              <h3 class="step-title"><i class="bi bi-person"></i> <%= __('patient.personal_info') %></h3>
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label for="inputfirstName4" class="form-label">First Name <span class="text-danger">*</span></label>
+                  <label for="inputfirstName4" class="form-label"><%= __('patient.first_name') %> <span class="text-danger">*</span></label>
                   <input name="FirstName" value="<%= obj.FirstName %>" type="text" class="form-control" id="inputfirstName4" required />
                 </div>
                 <div class="col-md-6">
-                  <label for="inputlastName4" class="form-label">Last Name <span class="text-danger">*</span></label>
+                  <label for="inputlastName4" class="form-label"><%= __('patient.last_name') %> <span class="text-danger">*</span></label>
                   <input name="lastName" value="<%= obj.lastName %>" type="text" class="form-control" id="inputlastName4" required />
                 </div>
                 <div class="col-md-6">
-                  <label for="inputtele4" class="form-label">Telephone</label>
+                  <label for="inputtele4" class="form-label"><%= __('patient.telephone') %></label>
                   <input name="mobileNumber" value="<%= obj.mobileNumber %>" type="number" class="form-control" id="inputtele4" />
                 </div>
                 <div class="col-md-6">
-                  <label for="inputage4" class="form-label">Age</label>
+                  <label for="inputage4" class="form-label"><%= __('patient.age') %></label>
                   <input name="age" value="<%= obj.age %>" type="number" class="form-control" id="inputage4" />
                 </div>
                 <div class="col-md-6">
-                  <label for="inputGender" class="form-label">Gender</label>
+                  <label for="inputGender" class="form-label"><%= __('patient.gender') %></label>
                   <select name="gender" id="inputGender" class="form-select">
-                    <option hidden disabled>Choose here ...</option>
+                    <option hidden disabled><%= __('common.select') %>...</option>
                     <option <%= obj.gender === "Male" ? "selected" : "" %>>Male</option>
                     <option <%= obj.gender === "Female" ? "selected" : "" %>>Female</option>
                   </select>
                 </div>
                 <div class="col-md-6">
-                  <label for="inputCountry" class="form-label">Country</label>
+                  <label for="inputCountry" class="form-label"><%= __('patient.city') %></label>
                   <select name="country" id="inputCountry" class="form-select">
-                    <option hidden disabled>Choose here ...</option>
+                    <option hidden disabled><%= __('common.select') %>...</option>
                     <option <%= obj.country === "Morocco" ? "selected" : "" %>>Morocco</option>
                     <option <%= obj.country === "Egypt" ? "selected" : "" %>>Egypt</option>
                     <option <%= obj.country === "Algeria" ? "selected" : "" %>>Algeria</option>
@@ -585,13 +574,13 @@
                   </select>
                 </div>
                 <div class="col-md-6">
-                  <label for="inputaddress" class="form-label">Address</label>
+                  <label for="inputaddress" class="form-label"><%= __('patient.address') %></label>
                   <input name="address" value="<%= obj.address %>" type="text" class="form-control" id="inputaddress" />
           </div>
                 <div class="col-md-6">
-                  <label for="inputbloodType" class="form-label">Blood Type</label>
+                  <label for="inputbloodType" class="form-label"><%= __('patient.blood_type') %></label>
                   <select class="form-select" id="inputbloodType" name="bloodType">
-                    <option value="" disabled>Select blood type</option>
+                    <option value="" disabled><%= __('common.select') %></option>
                     <option value="A+" <%= (obj.bloodType === "A+" || obj.blood_type === "A+") ? "selected" : "" %>>A+</option>
                     <option value="A-" <%= (obj.bloodType === "A-" || obj.blood_type === "A-") ? "selected" : "" %>>A-</option>
                     <option value="B+" <%= (obj.bloodType === "B+" || obj.blood_type === "B+") ? "selected" : "" %>>B+</option>
@@ -603,28 +592,28 @@
                   </select>
           </div>
                 <div class="col-md-6">
-                  <label for="inputfileNU" class="form-label">File Number</label>
+                  <label for="inputfileNU" class="form-label"><%= __('patient.file_number') %></label>
                   <input name="fileNU" value="<%= obj.fileNU %>" type="number" class="form-control" id="inputfileNU" />
           </div>
                 <div class="col-md-6">
-                  <label for="inputAdmissionDate" class="form-label">Admission Date</label>
+                  <label for="inputAdmissionDate" class="form-label"><%= __('patient.admission_date') %></label>
                   <input type="date" name="AdmissionDate" id="inputAdmissionDate" class="form-control" value="<%= obj.AdmissionDate ? new Date(obj.AdmissionDate).toISOString().split('T')[0] : '' %>" />
           </div>
             </div>
               <div class="wizard-buttons">
                 <div></div>
-                <button type="button" class="btn btn-primary btn-wizard" onclick="nextStep()">Next <i class="bi bi-arrow-right"></i></button>
+                <button type="button" class="btn btn-primary btn-wizard" onclick="nextStep()"><%= __('common.next') %> <i class="bi bi-arrow-right"></i></button>
           </div>
             </div>
           
             <!-- Step 2: Operation Information -->
             <div class="wizard-step" id="step2">
-              <h3 class="step-title"><i class="bi bi-hospital"></i> Operation Information</h3>
+              <h3 class="step-title"><i class="bi bi-hospital"></i> <%= __('patient.medical_info') %></h3>
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label for="inputDepartment" class="form-label">Department <span class="text-danger">*</span></label>
+                  <label for="inputDepartment" class="form-label"><%= __('patient.department') %> <span class="text-danger">*</span></label>
                   <select class="form-select" id="inputDepartment" name="Department" required>
-                    <option value="" disabled>Select Department</option>
+                    <option value="" disabled><%= __('common.select') %></option>
                     <option value="General Surgery" <%= (obj.Department === "General Surgery" || obj.department === "General Surgery") ? "selected" : "" %>>General Surgery</option>
                     <option value="Orthopedics" <%= (obj.Department === "Orthopedics" || obj.department === "Orthopedics") ? "selected" : "" %>>Orthopedics</option>
                     <option value="ENT" <%= (obj.Department === "ENT" || obj.department === "ENT") ? "selected" : "" %>>ENT (Ear, Nose & Throat)</option>
@@ -638,101 +627,102 @@
               </select>
             </div>
                 <div class="col-md-6">
-                  <label for="inputTypeofOperation" class="form-label">Type of Operation</label>
+                  <label for="inputTypeofOperation" class="form-label"><%= __('patient.operation_type') %></label>
                   <input name="TypeofOperation" value="<%= obj.TypeofOperation %>" type="text" class="form-control" id="inputTypeofOperation" />
                 </div>
                 <div class="col-12">
-                  <label for="diagnosis" class="form-label">Diagnosis</label>
-                  <textarea class="form-control" id="diagnosis" name="diagnosis" rows="4" placeholder="Enter diagnosis details..."><%= obj.diagnosis %></textarea>
+                  <label for="diagnosis" class="form-label"><%= __('patient.diagnosis') %></label>
+                  <textarea class="form-control" id="diagnosis" name="diagnosis" rows="4" placeholder="<%= __('patient.diagnosis') %>..."><%= obj.diagnosis %></textarea>
                 </div>
                 <div class="col-12">
-                  <label for="notes" class="form-label">Notes</label>
-                  <textarea class="form-control" id="notes" name="notes" rows="4" placeholder="Enter any additional notes..."><%= obj.notes %></textarea>
+                  <label for="notes" class="form-label"><%= __('patient.notes') %></label>
+                  <textarea class="form-control" id="notes" name="notes" rows="4" placeholder="<%= __('patient.notes') %>..."><%= obj.notes %></textarea>
                 </div>
               </div>
               <div class="wizard-buttons">
-                <button type="button" class="btn btn-secondary btn-wizard" onclick="prevStep()"><i class="bi bi-arrow-left"></i> Previous</button>
-                <button type="button" class="btn btn-primary btn-wizard" onclick="nextStep()">Next <i class="bi bi-arrow-right"></i></button>
+                <button type="button" class="btn btn-secondary btn-wizard" onclick="prevStep()"><i class="bi bi-arrow-left"></i> <%= __('common.previous') %></button>
+                <button type="button" class="btn btn-primary btn-wizard" onclick="nextStep()"><%= __('common.next') %> <i class="bi bi-arrow-right"></i></button>
               </div>
             </div>
           
             <!-- Step 3: Medical Staff -->
             <div class="wizard-step" id="step3">
-              <h3 class="step-title"><i class="bi bi-people"></i> Medical Staff</h3>
+              <h3 class="step-title"><i class="bi bi-people"></i> <%= __('patient.medical_staff') %></h3>
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label for="inputsurgeon" class="form-label">Surgeon Name</label>
+                  <label for="inputsurgeon" class="form-label"><%= __('patient.surgeon') %></label>
                   <input name="surgeon" value="<%= obj.surgeon %>" type="text" class="form-control" id="inputsurgeon" />
                 </div>
                 <div class="col-md-6">
-                  <label for="inputsurgeonAssistent1" class="form-label">Surgeon Assistant 1</label>
+                  <label for="inputsurgeonAssistent1" class="form-label"><%= __('medical_staff.surgeon_assistant_1') %></label>
                   <input name="surgeonAssistent1" value="<%= obj.surgeonAssistent1 %>" type="text" class="form-control" id="inputsurgeonAssistent1" />
                 </div>
                 <div class="col-md-6">
-                  <label for="inputsurgeonAssistent2" class="form-label">Surgeon Assistant 2</label>
+                  <label for="inputsurgeonAssistent2" class="form-label"><%= __('medical_staff.surgeon_assistant_2') %></label>
                   <input name="surgeonAssistent2" value="<%= obj.surgeonAssistent2 %>" type="text" class="form-control" id="inputsurgeonAssistent2" />
                 </div>
                 <div class="col-md-6">
-                  <label for="inputsurgeonAssistent3" class="form-label">Surgeon Assistant 3</label>
+                  <label for="inputsurgeonAssistent3" class="form-label"><%= __('medical_staff.surgeon_assistant_3') %></label>
                   <input name="surgeonAssistent3" value="<%= obj.surgeonAssistent3 %>" type="text" class="form-control" id="inputsurgeonAssistent3" />
                 </div>
                 <div class="col-md-6">
-                  <label for="inputtypeOfAnasthesia" class="form-label">Type of Anesthesia</label>
-                  <input name="TypeOfAnasthesia" value="<%= obj.TypeOfAnasthesia %>" placeholder="Type Of Anesthesia" type="text" class="form-control" id="inputtypeOfAnasthesia" />
+                  <label for="inputtypeOfAnasthesia" class="form-label"><%= __('medical_staff.type_of_anesthesia') %></label>
+                  <input name="TypeOfAnasthesia" value="<%= obj.TypeOfAnasthesia %>" placeholder="<%= __('medical_staff.type_of_anesthesia') %>" type="text" class="form-control" id="inputtypeOfAnasthesia" />
                 </div>
                 <div class="col-md-6">
-                  <label for="inputAnasthesiologist1" class="form-label">Anesthesiologist 1</label>
-                  <input name="Anasthesiologist1" value="<%= obj.Anasthesiologist1 %>" placeholder="Anesthesiologist 1" type="text" class="form-control" id="inputAnasthesiologist1" />
+                  <label for="inputAnasthesiologist1" class="form-label"><%= __('medical_staff.anesthesiologist_1') %></label>
+                  <input name="Anasthesiologist1" value="<%= obj.Anasthesiologist1 %>" placeholder="<%= __('medical_staff.anesthesiologist_1') %>" type="text" class="form-control" id="inputAnasthesiologist1" />
                 </div>
                 <div class="col-md-6">
-                  <label for="inputAnasthesiologist2" class="form-label">Anesthesiologist 2</label>
-                  <input name="Anasthesiologist2" value="<%= obj.Anasthesiologist2 %>" placeholder="Anesthesiologist 2" type="text" class="form-control" id="inputAnasthesiologist2" />
+                  <label for="inputAnasthesiologist2" class="form-label"><%= __('medical_staff.anesthesiologist_2') %></label>
+                  <input name="Anasthesiologist2" value="<%= obj.Anasthesiologist2 %>" placeholder="<%= __('medical_staff.anesthesiologist_2') %>" type="text" class="form-control" id="inputAnasthesiologist2" />
                 </div>
                 <div class="col-md-6">
-                  <label for="inputAnasthesiaTechnia" class="form-label">Anesthesia Technician</label>
-                  <input name="AnasthesiaTechnia" value="<%= obj.AnasthesiaTechnia %>" placeholder="Anesthesia Technician" type="text" class="form-control" id="inputAnasthesiaTechnia" />
+                  <label for="inputAnasthesiaTechnia" class="form-label"><%= __('medical_staff.anesthesia_technician') %></label>
+                  <input name="AnasthesiaTechnia" value="<%= obj.AnasthesiaTechnia %>" placeholder="<%= __('medical_staff.anesthesia_technician') %>" type="text" class="form-control" id="inputAnasthesiaTechnia" />
           </div>
                 <div class="col-md-6">
-                  <label for="inputScrub1" class="form-label">Scrub 1</label>
-                  <input name="Scrub1" value="<%= obj.Scrub1 %>" placeholder="Scrub 1" type="text" class="form-control" id="inputScrub1" />
+                  <label for="inputScrub1" class="form-label"><%= __('medical_staff.scrub_1') %></label>
+                  <input name="Scrub1" value="<%= obj.Scrub1 %>" placeholder="<%= __('medical_staff.scrub_1') %>" type="text" class="form-control" id="inputScrub1" />
         </div>
                 <div class="col-md-6">
-                  <label for="inputScrub2" class="form-label">Scrub 2</label>
-                  <input name="Scrub2" value="<%= obj.Scrub2 %>" placeholder="Scrub 2" type="text" class="form-control" id="inputScrub2" />
+                  <label for="inputScrub2" class="form-label"><%= __('medical_staff.scrub_2') %></label>
+                  <input name="Scrub2" value="<%= obj.Scrub2 %>" placeholder="<%= __('medical_staff.scrub_2') %>" type="text" class="form-control" id="inputScrub2" />
           </div>
           </div>
               <div class="wizard-buttons">
-                <button type="button" class="btn btn-secondary btn-wizard" onclick="prevStep()"><i class="bi bi-arrow-left"></i> Previous</button>
+                <button type="button" class="btn btn-secondary btn-wizard" onclick="prevStep()"><i class="bi bi-arrow-left"></i> <%= __('common.previous') %></button>
                 <div>
-                  <button type="submit" class="btn btn-success btn-wizard me-2"><i class="bi bi-check-circle"></i> Update Patient</button>
+                  <button type="submit" class="btn btn-success btn-wizard me-2"><i class="bi bi-check-circle"></i> <%= __('patient.update_patient') %></button>
             <button
                     type="button"
               data-bs-toggle="modal"
               data-bs-target="#exampleModal"
                     class="btn btn-danger btn-wizard"
             >
-                    <i class="bi bi-trash"></i> Delete
+                    <i class="bi bi-trash"></i> <%= __('common.delete') %>
             </button>
                 </div>
               </div>
           </div>
         </form>
         </div>
-      </section>
+      </div>
+    </div>
     
-      <!-- Modal -->
-      <div
-        class="modal fade"
-        id="exampleModal"
-        tabindex="-1"
-        aria-labelledby="exampleModalLabel"
-        aria-hidden="true"
-      >
+    <!-- Modal -->
+    <div
+      class="modal fade"
+      id="exampleModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
             <h1 class="modal-title fs-5" id="exampleModalLabel">
-              Delete patient
+              <%= __('common.delete') %> <%= __('patient.patient_name') %>
             </h1>
             <button
               type="button"
@@ -741,18 +731,18 @@
               aria-label="Close"
             ></button>
           </div>
-          <div class="modal-body">Are you sure you want to continue deleting the patient?</div>
+          <div class="modal-body"><%= __('messages.delete_confirm') %></div>
           <div class="modal-footer">
             <button
               type="button"
               class="btn btn-secondary"
               data-bs-dismiss="modal">
-              Close
+              <%= __('common.close') %>
             </button>
             <form action="/delete/<%= obj._id %>?_method=DELETE" method="POST" class="mx-0">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
               <button type="submit" class="btn btn-danger ms-2">
-                Delete
+                <%= __('common.delete') %>
               </button>
             </form>
           </div>
@@ -760,10 +750,8 @@
       </div>
       
       </div>
-    </main>
+
     <script src="../js/bootstrap.bundle.min.js"></script>
-    
-    <script src="../js/sidebars.js"></script>
     <script src="../js/main.js"></script>
     <script>
       let currentStep = 1;

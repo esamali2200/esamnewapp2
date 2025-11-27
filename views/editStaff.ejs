@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= currentLanguage %>" dir="<%= isRTL ? 'rtl' : 'ltr' %>">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Edit Staff - <%= staff.firstName %> <%= staff.lastName %></title>
+    <title><%= __('staff.edit_title') %> - <%= staff.firstName %> <%= staff.lastName %></title>
     <link rel="icon" type="image/x-icon" href="/img/459100022_830589469254729_5164355412780921420_n.jpg" />
     <link rel="stylesheet" href="/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
@@ -11,13 +11,147 @@
       body {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         min-height: 100vh;
-        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px 0 0 0;
         margin: 0;
       }
 
+      /* Header Styles from Navbar Partial */
+      .dashboard-header {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 20px 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .dashboard-header h1 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin: 0;
+        font-size: 1.8rem;
+      }
+
+      .dashboard-header .header-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .btn-add-patient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-add-patient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        color: white;
+      }
+
+      .view-toggle {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 4px;
+        display: inline-flex;
+        gap: 4px;
+      }
+
+      .view-toggle button {
+        padding: 8px 16px;
+        border: none;
+        background: transparent;
+        border-radius: 6px;
+        font-weight: 600;
+        color: #6c757d;
+        transition: all 0.2s ease;
+        cursor: pointer;
+      }
+
+      .view-toggle button.active {
+        background: white;
+        color: #667eea;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* RTL Support */
+      [dir="rtl"] .view-toggle {
+        flex-direction: row-reverse;
+      }
+
+      [dir="rtl"] .header-actions {
+        flex-direction: row-reverse;
+      }
+
+      [dir="rtl"] .dashboard-header h1 {
+        text-align: right;
+      }
+
+      [dir="rtl"] .form-label {
+        text-align: right;
+      }
+
+      [dir="rtl"] .section-title {
+        text-align: right;
+      }
+
+      /* Language Switcher Styles */
+      .language-switcher-compact {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 8px;
+        margin: 0 5px;
+      }
+      
+      .language-switcher-compact .lang-btn {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+      }
+      
+      .language-switcher-compact .lang-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      
+      .language-switcher-compact .lang-btn.active {
+        background: rgba(255, 255, 255, 0.3);
+        pointer-events: none;
+      }
+      
+      .language-switcher-compact .lang-divider {
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 300;
+      }
+
+      /* Main Container */
+      .main-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 1rem 2rem;
+      }
+
       .form-container {
-        max-width: 1200px;
-        margin: 20px auto;
         background: white;
         border-radius: 20px;
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
@@ -86,7 +220,6 @@
         border-radius: 10px;
         transition: all 0.3s ease;
         width: 100%;
-        margin-top: 20px;
       }
 
       .btn-submit:hover {
@@ -120,6 +253,14 @@
       }
 
       @media (max-width: 768px) {
+        .dashboard-header {
+          padding: 15px;
+        }
+
+        .dashboard-header h1 {
+          font-size: 1.3rem;
+        }
+
         .form-body {
           padding: 20px;
         }
@@ -131,52 +272,44 @@
     </style>
   </head>
   <body>
-    <!-- Navbar -->
-    <nav class="navbar" style="background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; padding: 15px 0; margin-bottom: 20px;">
-      <div class="container-fluid" style="max-width: 1400px; margin: 0 auto; padding: 0 30px;">
-        <a href="/staff/view/<%= staff._id %>" class="btn btn-outline-secondary">
-          <i class="bi bi-arrow-left"></i> Back to Details
-        </a>
-        <a class="navbar-brand fw-medium fs-3 mb-0" style="color: #2c3e50;">
-          <img src="/img/Zlhospital-removebg-preview_processed.png" alt="Hospital Logo" width="60" height="60" class="d-inline-block align-middle me-2" />
-          Zliten Medical Center
-        </a>
-        <form action="/logout" method="POST" style="display: inline;">
-          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-          <button type="submit" class="btn btn-outline-danger">
-            <i class="bi bi-box-arrow-right"></i> Logout
-          </button>
-        </form>
-      </div>
-    </nav>
+    <div class="main-container">
+      <!-- Include Navbar Partial -->
+      <%- include('partials/navbar', {
+        pageTitle: __('staff.edit_title'),
+        pageIcon: 'pencil-square',
+        pageSubtitle: staff.firstName + ' ' + staff.lastName,
+        activePage: 'staff',
+        csrfToken: csrfToken,
+        isRTL: isRTL
+      }) %>
 
-    <div class="form-container">
-      <div class="form-header">
-        <h1><i class="bi bi-pencil-square"></i> Edit Medical Staff</h1>
-        <p>Update information for <%= staff.firstName %> <%= staff.lastName %></p>
-      </div>
+      <div class="form-container">
+        <div class="form-header">
+          <h1><i class="bi bi-pencil-square"></i> <%= __('staff.edit_title') %></h1>
+          <p><%= __('patient.update_patient') %> <%= staff.firstName %> <%= staff.lastName %></p>
+        </div>
 
-      <div class="form-body">
-        <form action="/staff/edit/<%= staff._id %>" method="POST">
+        <div class="form-body">
+          <form action="/staff/edit/<%= staff._id %>" method="POST">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
 
           <!-- Personal Information Section -->
           <div class="section-title">
-            <i class="bi bi-person-circle"></i> Personal Information
+            <i class="bi bi-person-circle"></i> <%= __('staff.personal_info') %>
           </div>
           <div class="row mb-4">
             <div class="col-md-4">
-              <label class="form-label">First Name <span class="required">*</span></label>
+              <label class="form-label"><%= __('staff.first_name') %> <span class="required">*</span></label>
               <input type="text" class="form-control" name="firstName" required value="<%= staff.firstName %>" />
             </div>
             <div class="col-md-4">
-              <label class="form-label">Last Name <span class="required">*</span></label>
+              <label class="form-label"><%= __('staff.last_name') %> <span class="required">*</span></label>
               <input type="text" class="form-control" name="lastName" required value="<%= staff.lastName %>" />
             </div>
             <div class="col-md-4">
-              <label class="form-label">Gender <span class="required">*</span></label>
+              <label class="form-label"><%= __('staff.gender') %> <span class="required">*</span></label>
               <select class="form-select" name="gender" required>
-                <option value="">Select Gender</option>
+                <option value=""><%= __('common.select') %></option>
                 <option value="Male" <%= staff.gender === 'Male' ? 'selected' : '' %>>Male</option>
                 <option value="Female" <%= staff.gender === 'Female' ? 'selected' : '' %>>Female</option>
               </select>
@@ -185,17 +318,17 @@
 
           <div class="row mb-4">
             <div class="col-md-4">
-              <label class="form-label">Age</label>
+              <label class="form-label"><%= __('staff.age') %></label>
               <input type="number" class="form-control" name="age" min="18" max="100" value="<%= staff.age || '' %>" />
             </div>
             <div class="col-md-4">
-              <label class="form-label">Mobile Number <span class="required">*</span></label>
+              <label class="form-label"><%= __('staff.mobile_number') %> <span class="required">*</span></label>
               <input type="tel" class="form-control" name="mobileNumber" required value="<%= staff.mobileNumber %>" />
             </div>
             <div class="col-md-4">
-              <label class="form-label">Blood Type</label>
+              <label class="form-label"><%= __('staff.blood_type') %></label>
               <select class="form-select" name="bloodType">
-                <option value="">Select Blood Type</option>
+                <option value=""><%= __('common.select') %></option>
                 <option value="A+" <%= staff.bloodType === 'A+' ? 'selected' : '' %>>A+</option>
                 <option value="A-" <%= staff.bloodType === 'A-' ? 'selected' : '' %>>A-</option>
                 <option value="B+" <%= staff.bloodType === 'B+' ? 'selected' : '' %>>B+</option>
@@ -210,24 +343,24 @@
 
           <div class="row mb-4">
             <div class="col-md-6">
-              <label class="form-label">Address</label>
+              <label class="form-label"><%= __('staff.address') %></label>
               <input type="text" class="form-control" name="address" value="<%= staff.address || '' %>" />
             </div>
             <div class="col-md-6">
-              <label class="form-label">Country</label>
+              <label class="form-label"><%= __('staff.country') %></label>
               <input type="text" class="form-control" name="country" value="<%= staff.country || '' %>" />
             </div>
           </div>
 
           <!-- Professional Information Section -->
           <div class="section-title">
-            <i class="bi bi-briefcase-fill"></i> Professional Information
+            <i class="bi bi-briefcase-fill"></i> <%= __('staff.professional_info') %>
           </div>
           <div class="row mb-4">
             <div class="col-md-4">
-              <label class="form-label">Staff Type <span class="required">*</span></label>
+              <label class="form-label"><%= __('staff.staff_type') %> <span class="required">*</span></label>
               <select class="form-select" name="staffType" required>
-                <option value="">Select Staff Type</option>
+                <option value=""><%= __('common.select') %></option>
                 <option value="Doctor" <%= staff.staffType === 'Doctor' ? 'selected' : '' %>>Doctor</option>
                 <option value="Nurse" <%= staff.staffType === 'Nurse' ? 'selected' : '' %>>Nurse</option>
                 <option value="Technician" <%= staff.staffType === 'Technician' ? 'selected' : '' %>>Technician</option>
@@ -236,9 +369,9 @@
               </select>
             </div>
             <div class="col-md-4">
-              <label class="form-label">Department <span class="required">*</span></label>
+              <label class="form-label"><%= __('staff.department') %> <span class="required">*</span></label>
               <select class="form-select" name="department" required>
-                <option value="">Select Department</option>
+                <option value=""><%= __('common.select') %></option>
                 <option value="Cardiology" <%= staff.department === 'Cardiology' ? 'selected' : '' %>>Cardiology</option>
                 <option value="Orthopedics" <%= staff.department === 'Orthopedics' ? 'selected' : '' %>>Orthopedics</option>
                 <option value="Neurology" <%= staff.department === 'Neurology' ? 'selected' : '' %>>Neurology</option>
@@ -253,99 +386,100 @@
               </select>
             </div>
             <div class="col-md-4">
-              <label class="form-label">Employee ID <span class="required">*</span></label>
+              <label class="form-label"><%= __('staff.employee_id') %> <span class="required">*</span></label>
               <input type="text" class="form-control" name="employeeId" required value="<%= staff.employeeId %>" />
             </div>
           </div>
 
           <div class="row mb-4">
             <div class="col-md-4">
-              <label class="form-label">Specialization</label>
+              <label class="form-label"><%= __('staff.specialization') %></label>
               <input type="text" class="form-control" name="specialization" value="<%= staff.specialization || '' %>" />
             </div>
             <div class="col-md-4">
-              <label class="form-label">License Number</label>
+              <label class="form-label"><%= __('staff.license_number') %></label>
               <input type="text" class="form-control" name="licenseNumber" value="<%= staff.licenseNumber || '' %>" />
             </div>
             <div class="col-md-4">
-              <label class="form-label">Years of Experience</label>
+              <label class="form-label"><%= __('staff.experience') %></label>
               <input type="number" class="form-control" name="experience" min="0" max="50" value="<%= staff.experience || '' %>" />
             </div>
           </div>
 
           <div class="row mb-4">
             <div class="col-md-4">
-              <label class="form-label">Joining Date</label>
+              <label class="form-label"><%= __('staff.joining_date') %></label>
               <input type="date" class="form-control" name="joiningDate" value="<%= staff.joiningDate ? new Date(staff.joiningDate).toISOString().split('T')[0] : '' %>" />
             </div>
             <div class="col-md-4">
-              <label class="form-label">Email Address</label>
+              <label class="form-label"><%= __('staff.email') %></label>
               <input type="email" class="form-control" name="email" value="<%= staff.email || '' %>" />
             </div>
             <div class="col-md-4">
-              <label class="form-label">Status</label>
+              <label class="form-label"><%= __('staff.status') %></label>
               <select class="form-select" name="status">
-                <option value="Active" <%= staff.status === 'Active' ? 'selected' : '' %>>Active</option>
-                <option value="On Leave" <%= staff.status === 'On Leave' ? 'selected' : '' %>>On Leave</option>
-                <option value="Inactive" <%= staff.status === 'Inactive' ? 'selected' : '' %>>Inactive</option>
+                <option value="Active" <%= staff.status === 'Active' ? 'selected' : '' %>><%= __('common.active') %></option>
+                <option value="On Leave" <%= staff.status === 'On Leave' ? 'selected' : '' %>><%= __('staff.on_leave') %></option>
+                <option value="Inactive" <%= staff.status === 'Inactive' ? 'selected' : '' %>><%= __('common.inactive') %></option>
               </select>
             </div>
           </div>
 
           <!-- Emergency Contact Section -->
           <div class="section-title">
-            <i class="bi bi-telephone-fill"></i> Emergency Contact
+            <i class="bi bi-telephone-fill"></i> <%= __('staff.emergency_contact') %>
           </div>
           <div class="row mb-4">
             <div class="col-md-6">
-              <label class="form-label">Emergency Contact Name</label>
+              <label class="form-label"><%= __('staff.emergency_contact_name') %></label>
               <input type="text" class="form-control" name="emergencyContactName" value="<%= staff.emergencyContactName || '' %>" />
             </div>
             <div class="col-md-6">
-              <label class="form-label">Emergency Contact Number</label>
+              <label class="form-label"><%= __('staff.emergency_contact_number') %></label>
               <input type="tel" class="form-control" name="emergencyContactNumber" value="<%= staff.emergencyContactNumber || '' %>" />
             </div>
           </div>
 
           <div class="row mb-4">
             <div class="col-md-12">
-              <label class="form-label">Relationship</label>
+              <label class="form-label"><%= __('staff.emergency_relationship') %></label>
               <input type="text" class="form-control" name="emergencyRelationship" value="<%= staff.emergencyRelationship || '' %>" />
             </div>
           </div>
 
           <!-- Additional Information Section -->
           <div class="section-title">
-            <i class="bi bi-file-text-fill"></i> Additional Information
+            <i class="bi bi-file-text-fill"></i> <%= __('common.additional_info') %>
           </div>
           <div class="row mb-4">
             <div class="col-md-12">
-              <label class="form-label">Qualifications</label>
+              <label class="form-label"><%= __('staff.qualifications') %></label>
               <textarea class="form-control" name="qualifications" rows="2"><%= staff.qualifications || '' %></textarea>
             </div>
           </div>
 
           <div class="row mb-4">
             <div class="col-md-12">
-              <label class="form-label">Notes</label>
+              <label class="form-label"><%= __('staff.notes') %></label>
               <textarea class="form-control" name="notes" rows="3"><%= staff.notes || '' %></textarea>
             </div>
           </div>
 
           <!-- Action Buttons -->
           <div class="row mt-5">
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6">
               <a href="/staff/view/<%= staff._id %>" class="btn-back">
-                <i class="bi bi-x-circle"></i> Cancel
+                <i class="bi bi-x-circle"></i> <%= __('common.cancel') %>
               </a>
             </div>
             <div class="col-md-6">
               <button type="submit" class="btn-submit">
-                <i class="bi bi-check-circle"></i> Update Staff Member
+                <i class="bi bi-check-circle"></i> <%= __('staff.edit_title') %>
               </button>
             </div>
           </div>
         </form>
+        </div>
       </div>
     </div>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="auto">
+<html lang="<%= currentLanguage %>" data-bs-theme="auto" dir="<%= isRTL ? 'rtl' : 'ltr' %>">
   <head>
     <script src="../js/color-modes.js"></script>
     <link
@@ -16,86 +16,262 @@
       content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
     />
     <meta name="generator" content="Hugo 0.112.5" />
-    <title>Patient Details</title>
+    <title><%= __('patient.view_patient') %> - <%= __('common.hospital_name') %></title>
 
     <link href="../css/bootstrap.min.css" rel="stylesheet" />
 
     <style>
       body {
-        background-image: url('/img/Zlhospital-removebg-preview_processed.png');
-        background-size: contain;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        margin: 10;
-        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding-top: 20px;
+      }
+
+      /* Header Styles from Navbar Partial */
+      .dashboard-header {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 20px 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .dashboard-header h1 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin: 0;
+        font-size: 1.8rem;
+      }
+
+      .dashboard-header .header-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .btn-add-patient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-add-patient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         color: white;
       }
 
+      .view-toggle {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 4px;
+        display: inline-flex;
+        gap: 4px;
+      }
+
+      .view-toggle button {
+        padding: 8px 16px;
+        border: none;
+        background: transparent;
+        border-radius: 6px;
+        font-weight: 600;
+        color: #6c757d;
+        transition: all 0.2s ease;
+        cursor: pointer;
+      }
+
+      .view-toggle button.active {
+        background: white;
+        color: #667eea;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* RTL Support */
+      [dir="rtl"] .view-toggle {
+        flex-direction: row-reverse;
+      }
+
+      [dir="rtl"] .header-actions {
+        flex-direction: row-reverse;
+      }
+
+      [dir="rtl"] .dashboard-header h1 {
+        text-align: right;
+      }
+
+      [dir="rtl"] .card-header-custom i {
+        margin-right: 0;
+        margin-left: 0.75rem;
+      }
+
+      [dir="rtl"] .info-card {
+        border-left: none;
+        border-right: 4px solid;
+      }
+
+      [dir="rtl"] .card-primary {
+        border-right-color: #667eea;
+      }
+
+      [dir="rtl"] .card-success {
+        border-right-color: #28a745;
+      }
+
+      [dir="rtl"] .card-info {
+        border-right-color: #17a2b8;
+      }
+
+      [dir="rtl"] .card-warning {
+        border-right-color: #ffc107;
+      }
+
+      [dir="rtl"] .info-label {
+        text-align: right;
+      }
+
+      [dir="rtl"] .info-value {
+        text-align: left;
+      }
+
+      /* Language Switcher Styles */
+      .language-switcher-compact {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 8px;
+        margin: 0 5px;
+      }
+      
+      .language-switcher-compact .lang-btn {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+      }
+      
+      .language-switcher-compact .lang-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      
+      .language-switcher-compact .lang-btn.active {
+        background: rgba(255, 255, 255, 0.3);
+        pointer-events: none;
+      }
+      
+      .language-switcher-compact .lang-divider {
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 300;
+      }
+
+      .main-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 1rem 2rem;
+      }
+
       .cards-container {
-        max-width: 1200px;
-        margin: 20px auto;
-        padding: 0 15px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      @media (max-width: 768px) {
+        .cards-container {
+          grid-template-columns: 1fr;
+        }
       }
 
       .info-card {
-        background: rgba(255, 255, 255, 0.95);
+        background: white;
         border-radius: 15px;
-        padding: 25px;
-        margin-bottom: 25px;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-        color: #333;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-left: 4px solid;
       }
 
       .info-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
       }
 
       .card-header-custom {
         display: flex;
         align-items: center;
-        margin-bottom: 20px;
-        padding-bottom: 15px;
-        border-bottom: 3px solid;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #e9ecef;
       }
 
       .card-header-custom i {
-        font-size: 28px;
-        margin-right: 12px;
+        font-size: 1.75rem;
+        margin-right: 0.75rem;
       }
 
       .card-header-custom h4 {
         margin: 0;
-        font-weight: bold;
-        color: #2c3e50;
+        font-weight: 700;
+        font-size: 1.25rem;
+      }
+
+      .card-primary {
+        border-left-color: #667eea;
       }
 
       .card-primary .card-header-custom {
-        border-color: #007bff;
-        color: #007bff;
+        color: #667eea;
+      }
+
+      .card-success {
+        border-left-color: #28a745;
       }
 
       .card-success .card-header-custom {
-        border-color: #28a745;
         color: #28a745;
       }
 
+      .card-info {
+        border-left-color: #17a2b8;
+      }
+
       .card-info .card-header-custom {
-        border-color: #17a2b8;
         color: #17a2b8;
       }
 
+      .card-warning {
+        border-left-color: #ffc107;
+      }
+
       .card-warning .card-header-custom {
-        border-color: #ffc107;
-        color: #ffc107;
+        color: #d39e00;
       }
 
       .info-row {
         display: flex;
-        padding: 12px 0;
-        border-bottom: 1px solid #e9ecef;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f0f0f0;
+        align-items: center;
       }
 
       .info-row:last-child {
@@ -105,13 +281,22 @@
       .info-label {
         font-weight: 600;
         color: #495057;
-        min-width: 180px;
+        min-width: 200px;
         flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .info-label i {
+        color: #667eea;
+        font-size: 1.1rem;
       }
 
       .info-value {
         color: #212529;
         flex: 1;
+        font-weight: 500;
       }
 
       .info-value:empty::before {
@@ -120,27 +305,29 @@
         font-style: italic;
       }
 
-      .breadcrumb-info {
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 10px;
-        padding: 15px 20px;
-        margin: 20px auto;
-        max-width: 1200px;
-        color: #333;
+      .badge-custom {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
       }
 
       .action-buttons {
         display: flex;
-        gap: 10px;
-        margin-top: 20px;
+        gap: 1rem;
+        margin-top: 1.5rem;
         flex-wrap: wrap;
       }
 
       .btn-action {
-        padding: 10px 20px;
-        border-radius: 8px;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
         font-weight: 600;
         transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
       }
 
       .btn-action:hover {
@@ -148,12 +335,9 @@
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
       }
 
-      .badge-custom {
-        padding: 6px 12px;
-        border-radius: 6px;
-        font-size: 0.85rem;
-        font-weight: 600;
-}
+      .btn-action i {
+        font-size: 1.1rem;
+      }
 
       .bd-placeholder-img {
         font-size: 1.125rem;
@@ -169,70 +353,30 @@
         }
       }
 
-      .b-example-divider {
-        width: 100%;
-        height: 3rem;
-        background-color: rgba(0, 0, 0, 0.1);
-        border: solid rgba(0, 0, 0, 0.15);
-        border-width: 1px 0;
-        box-shadow: inset 0 0.5em 1.5em rgba(0, 0, 0, 0.1),
-          inset 0 0.125em 0.5em rgba(0, 0, 0, 0.15);
-      }
-
-      .b-example-vr {
-        flex-shrink: 0;
-        width: 1.5rem;
-        height: 100vh;
-      }
-
-      .bi {
-        vertical-align: -0.125em;
-        fill: currentColor;
-      }
-
-      .nav-scroller {
-        position: relative;
-        z-index: 2;
-        height: 2.75rem;
-        overflow-y: hidden;
-      }
-
-      .nav-scroller .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        padding-bottom: 1rem;
-        margin-top: -1px;
-        overflow-x: auto;
-        text-align: center;
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
+      .bd-mode-toggle {
+        z-index: 1500;
       }
 
       .btn-bd-primary {
-        --bd-violet-bg: #712cf9;
-        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+        --bd-violet-bg: #667eea;
+        --bd-violet-rgb: 102, 126, 234;
 
         --bs-btn-font-weight: 600;
         --bs-btn-color: var(--bs-white);
         --bs-btn-bg: var(--bd-violet-bg);
         --bs-btn-border-color: var(--bd-violet-bg);
         --bs-btn-hover-color: var(--bs-white);
-        --bs-btn-hover-bg: #6528e0;
-        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-hover-bg: #5568d3;
+        --bs-btn-hover-border-color: #5568d3;
         --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
         --bs-btn-active-color: var(--bs-btn-hover-color);
-        --bs-btn-active-bg: #5a23c8;
-        --bs-btn-active-border-color: #5a23c8;
-      }
-      .bd-mode-toggle {
-        z-index: 1500;
+        --bs-btn-active-bg: #4451b8;
+        --bs-btn-active-border-color: #4451b8;
       }
     </style>
-
-    <link href="../css/sidebars.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/myStyle.css" />
   </head>
   <body>
+    <!-- SVG Icons -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
       <symbol id="check2" viewBox="0 0 16 16">
         <path
@@ -257,9 +401,8 @@
       </symbol>
     </svg>
 
-    <div
-      class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle"
-    >
+    <!-- Theme Toggle -->
+    <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
       <button
         class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
         id="bd-theme"
@@ -273,10 +416,7 @@
         </svg>
         <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
       </button>
-      <ul
-        class="dropdown-menu dropdown-menu-end shadow"
-        aria-labelledby="bd-theme-text"
-      >
+      <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
         <li>
           <button
             type="button"
@@ -328,159 +468,65 @@
       </ul>
     </div>
 
-    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
-      <symbol id="home" viewBox="0 0 16 16">
-        <path
-          d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z"
-        />
-      </symbol>
+    <!-- Main Content -->
+    <div class="main-container">
+      <!-- Include Navbar Partial -->
+      <%- include('../partials/navbar', { 
+        pageTitle: obj.FirstName + ' ' + obj.lastName,
+        pageIcon: 'person-circle',
+        pageSubtitle: 'Patient ID: ' + obj._id,
+        activePage: 'patients',
+        csrfToken: csrfToken
+      }) %>
 
-      <symbol id="people-circle" viewBox="0 0 16 16">
-        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
-        <path
-          fill-rule="evenodd"
-          d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"
-        />
-      </symbol>
-    </svg>
-
-    <main class="d-flex flex-nowrap">
-      <div
-        id="sidebarId"
-        class="position-relative d-flex flex-column flex-shrink-0 p-3 text-bg-dark sidebar"
-      >
-        <span style="right: 10px; top: 2px" class="position-absolute">
-          <button class="btn" onclick="toggleSidebar()">
-            <i class="bi bi-x-circle"></i>
-          </button>
-        </span>
-
-        <a
-          href="/H"
-          class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none"
-        >
-          <i class="bi bi-lightning-charge"></i>
-          <span class="fs-4 sidebar-text">Sidebar</span>
-        </a>
-        <hr />
-        <ul class="nav nav-pills flex-column mb-auto">
-          <li class="nav-item">
-            <a href="/H" class="nav-link text-white" aria-current="page">
-              <svg class="bi pe-none me-2" width="16" height="16">
-                <use xlink:href="#home" />
-              </svg>
-              <span class="sidebar-text"> Home </span>
-            </a>
-          </li>
-
-          <li>
-            <a href="../user/add.html" class="nav-link text-white">
-              <svg class="bi pe-none me-2" width="16" height="16">
-                <use xlink:href="#people-circle" />
-              </svg>
-              <span class="sidebar-text"> Add patients </span>
-            </a>
-          </li>
-        </ul>
-        <hr />
-        <div class="dropdown">
-          <a
-            href="#"
-            class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
-            data-bs-toggle="dropdown"
-            aria-expanded="false"
-          >
-            <img
-              src="./img/me.JPG"
-              alt=""
-              width="32"
-              height="32"
-              class="rounded-circle me-2"
-            />
-            <strong class="sidebar-text">Ali Hassan</strong>
-          </a>
-          <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-            <li><a class="dropdown-item" href="#">New project...</a></li>
-            <li><a class="dropdown-item" href="#">Settings</a></li>
-            <li><a class="dropdown-item" href="#">Profile</a></li>
-            <li><hr class="dropdown-divider" /></li>
-            <li><a class="dropdown-item" href="/">Sign out</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="b-example-divider b-example-vr"></div>
-
-      <section class="w-100">
-        <nav class="navbar bg-body-tertiary">
-          <div
-            class="container-fluid justify-content-center justify-content-md-between"
-          >
-          <img src="/img/Zlhospital-removebg-preview_processed.png" alt="Example Image" width="90" height="90" />
-            <a class="navbar-brand fw-medium fs-3 mb-1 mb-md-0">Zliten Medical Center</a>
-            <img src="/img/Zlhospital-removebg-preview_processed.png" alt="Example Image" width="90" height="90" />
-          </div>
-        </nav>
-
-        <div class="breadcrumb-info">
-          <nav aria-label="breadcrumb">
-            <ol class="breadcrumb mb-2">
-            <li class="breadcrumb-item"><a href="/H">Home</a></li>
-            <li class="breadcrumb-item active" aria-current="page">
-              <%= obj.FirstName %> <%= obj.lastName %>
-            </li>
-          </ol>
-        </nav>
-          <p class="mb-0"><span class="fw-medium">Patient ID:</span> <%= obj._id %></p>
-        </div>
-
-        <div class="cards-container">
+      <!-- Cards Container -->
+      <div class="cards-container">
           <!-- Card 1: Patient Basic Information -->
           <div class="info-card card-primary">
             <div class="card-header-custom">
               <i class="bi bi-person-circle"></i>
-              <h4>Patient Information</h4>
+              <h4><%= __('patient.personal_info') %></h4>
             </div>
             <div class="row g-3">
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-person"></i> Full Name:</span>
+                  <span class="info-label"><i class="bi bi-person"></i> <%= __('patient.full_name') %></span>
                   <span class="info-value"><%= obj.FirstName %> <%= obj.lastName %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-telephone"></i> Telephone:</span>
+                  <span class="info-label"><i class="bi bi-telephone"></i> <%= __('patient.telephone') %></span>
                   <span class="info-value"><%= obj.mobileNumber || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-calendar"></i> Age:</span>
+                  <span class="info-label"><i class="bi bi-calendar"></i> <%= __('patient.age') %></span>
                   <span class="info-value"><%= obj.age || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-gender-ambiguous"></i> Gender:</span>
+                  <span class="info-label"><i class="bi bi-gender-ambiguous"></i> <%= __('patient.gender') %></span>
                   <span class="info-value"><%= obj.gender || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-geo-alt"></i> Country:</span>
+                  <span class="info-label"><i class="bi bi-geo-alt"></i> <%= __('patient.city') %></span>
                   <span class="info-value"><%= obj.country || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-house"></i> Address:</span>
+                  <span class="info-label"><i class="bi bi-house"></i> <%= __('patient.address') %></span>
                   <span class="info-value"><%= obj.address || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-heart-pulse"></i> Blood Type:</span>
+                  <span class="info-label"><i class="bi bi-heart-pulse"></i> <%= __('patient.blood_type') %></span>
                   <span class="info-value">
                     <% if (obj.bloodType || obj.blood_type) { %>
                       <span class="badge bg-danger badge-custom"><%= obj.bloodType || obj.blood_type %></span>
@@ -492,13 +538,13 @@
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-file-earmark"></i> File Number:</span>
+                  <span class="info-label"><i class="bi bi-file-earmark"></i> <%= __('patient.file_number') %></span>
                   <span class="info-value"><%= obj.fileNU || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-calendar-event"></i> Admission Date:</span>
+                  <span class="info-label"><i class="bi bi-calendar-event"></i> <%= __('patient.admission_date') %></span>
                   <span class="info-value">
                     <% if (obj.AdmissionDate) { %>
                       <%= moment(obj.AdmissionDate).format('YYYY/MM/DD') %>
@@ -515,12 +561,12 @@
           <div class="info-card card-success">
             <div class="card-header-custom">
               <i class="bi bi-hospital"></i>
-              <h4>Operation Information</h4>
+              <h4><%= __('patient.medical_info') %></h4>
             </div>
             <div class="row g-3">
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-building"></i> Department:</span>
+                  <span class="info-label"><i class="bi bi-building"></i> <%= __('patient.department') %></span>
                   <span class="info-value">
                     <% if (obj.Department || obj.department) { %>
                       <span class="badge bg-primary badge-custom"><%= obj.Department || obj.department %></span>
@@ -532,19 +578,19 @@
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-scissors"></i> Type of Operation:</span>
+                  <span class="info-label"><i class="bi bi-scissors"></i> <%= __('patient.operation_type') %></span>
                   <span class="info-value"><%= obj.TypeofOperation || '—' %></span>
                 </div>
               </div>
               <div class="col-12">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-clipboard-pulse"></i> Diagnosis:</span>
+                  <span class="info-label"><i class="bi bi-clipboard-pulse"></i> <%= __('patient.diagnosis') %></span>
                   <span class="info-value"><%= obj.diagnosis || '—' %></span>
                 </div>
               </div>
               <div class="col-12">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-sticky"></i> Notes:</span>
+                  <span class="info-label"><i class="bi bi-sticky"></i> <%= __('patient.notes') %></span>
                   <span class="info-value"><%= obj.notes || '—' %></span>
                 </div>
               </div>
@@ -555,66 +601,66 @@
           <div class="info-card card-info">
             <div class="card-header-custom">
               <i class="bi bi-people"></i>
-              <h4>Medical Staff</h4>
+              <h4><%= __('patient.medical_staff') %></h4>
             </div>
             <div class="row g-3">
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-person-badge"></i> Surgeon:</span>
+                  <span class="info-label"><i class="bi bi-person-badge"></i> <%= __('patient.surgeon') %></span>
                   <span class="info-value"><%= obj.surgeon || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-person-check"></i> Surgeon Assistant 1:</span>
+                  <span class="info-label"><i class="bi bi-person-check"></i> <%= __('medical_staff.surgeon_assistant_1') %></span>
                   <span class="info-value"><%= obj.surgeonAssistent1 || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-person-check"></i> Surgeon Assistant 2:</span>
+                  <span class="info-label"><i class="bi bi-person-check"></i> <%= __('medical_staff.surgeon_assistant_2') %></span>
                   <span class="info-value"><%= obj.surgeonAssistent2 || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-person-check"></i> Surgeon Assistant 3:</span>
+                  <span class="info-label"><i class="bi bi-person-check"></i> <%= __('medical_staff.surgeon_assistant_3') %></span>
                   <span class="info-value"><%= obj.surgeonAssistent3 || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-lungs"></i> Type of Anesthesia:</span>
+                  <span class="info-label"><i class="bi bi-lungs"></i> <%= __('medical_staff.type_of_anesthesia') %></span>
                   <span class="info-value"><%= obj.TypeOfAnasthesia || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-person-heart"></i> Anesthesiologist 1:</span>
+                  <span class="info-label"><i class="bi bi-person-heart"></i> <%= __('medical_staff.anesthesiologist_1') %></span>
                   <span class="info-value"><%= obj.Anasthesiologist1 || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-person-heart"></i> Anesthesiologist 2:</span>
+                  <span class="info-label"><i class="bi bi-person-heart"></i> <%= __('medical_staff.anesthesiologist_2') %></span>
                   <span class="info-value"><%= obj.Anasthesiologist2 || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-tools"></i> Anesthesia Technician:</span>
+                  <span class="info-label"><i class="bi bi-tools"></i> <%= __('medical_staff.anesthesia_technician') %></span>
                   <span class="info-value"><%= obj.AnasthesiaTechnia || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-shield-check"></i> Scrub 1:</span>
+                  <span class="info-label"><i class="bi bi-shield-check"></i> <%= __('medical_staff.scrub_1') %></span>
                   <span class="info-value"><%= obj.Scrub1 || '—' %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-shield-check"></i> Scrub 2:</span>
+                  <span class="info-label"><i class="bi bi-shield-check"></i> <%= __('medical_staff.scrub_2') %></span>
                   <span class="info-value"><%= obj.Scrub2 || '—' %></span>
                 </div>
               </div>
@@ -625,36 +671,36 @@
           <div class="info-card card-warning">
             <div class="card-header-custom">
               <i class="bi bi-info-circle"></i>
-              <h4>Additional Information</h4>
+              <h4><%= __('common.additional_info') %></h4>
             </div>
             <div class="row g-3">
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-clock-history"></i> Created:</span>
+                  <span class="info-label"><i class="bi bi-clock-history"></i> <%= __('common.created') %></span>
                   <span class="info-value"><%= moment(obj.createdAt).fromNow() %></span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="info-row">
-                  <span class="info-label"><i class="bi bi-pencil"></i> Last Updated:</span>
+                  <span class="info-label"><i class="bi bi-pencil"></i> <%= __('common.last_updated') %></span>
                   <span class="info-value"><%= moment(obj.updatedAt).fromNow() %></span>
                 </div>
               </div>
             </div>
             <div class="action-buttons">
               <a href="/edit/<%= obj._id %>" class="btn btn-primary btn-action">
-                <i class="bi bi-pencil-square"></i> Edit Patient
+                <i class="bi bi-pencil-square"></i> <%= __('patient.edit_patient') %>
               </a>
               <a href="/H" class="btn btn-secondary btn-action">
-                <i class="bi bi-arrow-left"></i> Back to List
+                <i class="bi bi-arrow-left"></i> <%= __('patient.back_to_list') %>
               </a>
             </div>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </div>
+
     <script src="../js/bootstrap.bundle.min.js"></script>
-    <script src="../js/sidebars.js"></script>
     <script src="../js/main.js"></script>
   </body>
 </html>

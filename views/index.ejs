@@ -15,6 +15,8 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
 
+    <link href="./css/navbar-shared.css" rel="stylesheet" />
+
     <style>
       body {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -36,6 +38,11 @@
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         transition: transform 0.3s ease, box-shadow 0.3s ease;
         border: none;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
       }
 
       .stat-card:hover {
@@ -53,11 +60,13 @@
         font-size: 28px;
         color: white;
         margin-block-end: 15px;
+        margin-inline-start: 0;
+        margin-inline-end: 0;
       }
 
       /* RTL Fixes */
       [dir="rtl"] .stat-card .icon-wrapper {
-        margin-inline-start: auto;
+        margin-inline-start: 0;
       }
 
       [dir="rtl"] .trend {
@@ -181,7 +190,13 @@
       }
 
       [dir="rtl"] .stat-card {
-        text-align: right;
+        text-align: center;
+      }
+
+      [dir="rtl"] .stat-card h3,
+      [dir="rtl"] .stat-card p,
+      [dir="rtl"] .stat-card .trend {
+        text-align: center;
       }
 
       [dir="rtl"] table {
@@ -203,6 +218,8 @@
         font-weight: 700;
         margin: 10px 0 5px 0;
         color: #2c3e50;
+        text-align: center;
+        width: 100%;
       }
 
       .stat-card p {
@@ -210,11 +227,15 @@
         font-size: 0.95rem;
         margin: 0;
         font-weight: 500;
+        text-align: center;
+        width: 100%;
       }
 
       .stat-card .trend {
         font-size: 0.85rem;
         margin-top: 10px;
+        text-align: center;
+        width: 100%;
       }
 
       .stat-card .trend.up {
@@ -400,84 +421,6 @@
         color: white;
       }
 
-      /* Header */
-      .dashboard-header {
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 15px;
-        padding: 20px 25px;
-        margin-bottom: 25px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-
-      .dashboard-header h1 {
-        color: #2c3e50;
-        font-weight: 700;
-        margin: 0;
-        font-size: 1.8rem;
-      }
-
-      .dashboard-header .header-actions {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-
-      /* Language Switcher in Header */
-      .header-actions .language-switcher-compact {
-        margin-inline-start: auto;
-      }
-
-      .btn-add-patient {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 10px 20px;
-        border-radius: 8px;
-        border: none;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .btn-add-patient:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        color: white;
-      }
-
-      /* View Toggle */
-      .view-toggle {
-        background: #f8f9fa;
-        border-radius: 8px;
-        padding: 4px;
-        display: inline-flex;
-        gap: 4px;
-      }
-
-      .view-toggle button {
-        padding: 8px 16px;
-        border: none;
-        background: transparent;
-        border-radius: 6px;
-        font-weight: 600;
-        color: #6c757d;
-        transition: all 0.2s ease;
-        cursor: pointer;
-      }
-
-      .view-toggle button.active {
-        background: white;
-        color: #667eea;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      }
-
       /* All Patients Section */
       .all-patients-section {
         background: rgba(255, 255, 255, 0.95);
@@ -602,12 +545,59 @@
 
     <main>
       <section class="w-100 dashboard-container" style="max-width: 100%; padding: 15px 20px;">
-        <%- include('partials/navbar', { 
-          activePage: 'dashboard', 
-          pageTitle: __('nav.dashboard'), 
-          pageSubtitle: __('dashboard.subtitle'),
-          pageIcon: 'speedometer2'
-        }) %>
+        <!-- Dynamic Navbar - Changes based on view -->
+        <div class="dashboard-header" id="mainNavbar">
+          <div>
+            <h1 id="navbarTitle">
+              <i class="bi bi-speedometer2" id="navbarIcon"></i> 
+              <span id="navbarTitleText"><%= __('nav.dashboard') %></span>
+            </h1>
+            <p class="text-muted mb-0" id="navbarSubtitle"><%= __('dashboard.subtitle') %></p>
+          </div>
+          <div class="header-actions">
+            <% if (isRTL) { %>
+              <!-- RTL Order: Dashboard buttons (right) → Add Patient → Add Staff → Language → Logout (left) -->
+              <form action="/logout" method="POST" style="display: inline; margin-inline-start: 10px;">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="btn-add-patient" style="background: linear-gradient(135deg, #f85032 0%, #e73827 100%);">
+                  <i class="bi bi-box-arrow-right"></i> <%= __('common.logout') %>
+                </button>
+              </form>
+              <%- include('partials/languageSwitcher') %>
+              <a href="/staff/add" class="btn-add-patient" style="background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);">
+                <i class="bi bi-person-plus"></i> <%= __('nav.add_staff') %>
+              </a>
+              <a href="/user/add.html" class="btn-add-patient">
+                <i class="bi bi-plus-circle"></i> <%= __('nav.add_patient') %>
+              </a>
+              <div class="view-toggle" style="flex-direction: row;">
+                <button class="active" id="dashboardBtn" onclick="showView('dashboard')"><%= __('nav.dashboard') %></button>
+                <button id="patientsBtn" onclick="showView('patients')"><%= __('nav.all_patients') %></button>
+                <button onclick="window.location.href='/staff/all'"><%= __('nav.all_staff') %></button>
+              </div>
+            <% } else { %>
+              <!-- LTR Order: Dashboard buttons → Add Patient → Add Staff → Language → Logout -->
+              <div class="view-toggle">
+                <button class="active" id="dashboardBtn" onclick="showView('dashboard')"><%= __('nav.dashboard') %></button>
+                <button id="patientsBtn" onclick="showView('patients')"><%= __('nav.all_patients') %></button>
+                <button onclick="window.location.href='/staff/all'"><%= __('nav.all_staff') %></button>
+              </div>
+              <a href="/user/add.html" class="btn-add-patient">
+                <i class="bi bi-plus-circle"></i> <%= __('nav.add_patient') %>
+              </a>
+              <a href="/staff/add" class="btn-add-patient" style="background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);">
+                <i class="bi bi-person-plus"></i> <%= __('nav.add_staff') %>
+              </a>
+              <%- include('partials/languageSwitcher') %>
+              <form action="/logout" method="POST" style="display: inline; margin-inline-start: 10px;">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="btn-add-patient" style="background: linear-gradient(135deg, #f85032 0%, #e73827 100%);">
+                  <i class="bi bi-box-arrow-right"></i> <%= __('common.logout') %>
+                </button>
+              </form>
+            <% } %>
+          </div>
+        </div>
 
         <!-- Dashboard View -->
         <div id="dashboardView">
@@ -894,17 +884,33 @@
         const dashboardView = document.getElementById('dashboardView');
         const patientsView = document.getElementById('patientsView');
         const buttons = document.querySelectorAll('.view-toggle button');
+        
+        // Get navbar elements
+        const navbarIcon = document.getElementById('navbarIcon');
+        const navbarTitleText = document.getElementById('navbarTitleText');
+        const navbarSubtitle = document.getElementById('navbarSubtitle');
 
         if (view === 'dashboard') {
           dashboardView.style.display = 'block';
           patientsView.style.display = 'none';
           buttons[0].classList.add('active');
           buttons[1].classList.remove('active');
+          
+          // Update navbar to Dashboard
+          navbarIcon.className = 'bi bi-speedometer2';
+          navbarTitleText.textContent = '<%= __('nav.dashboard') %>';
+          navbarSubtitle.style.display = 'block';
+          navbarSubtitle.textContent = '<%= __('dashboard.subtitle') %>';
         } else {
           dashboardView.style.display = 'none';
           patientsView.style.display = 'block';
           buttons[0].classList.remove('active');
           buttons[1].classList.add('active');
+          
+          // Update navbar to All Patients
+          navbarIcon.className = 'bi bi-people-fill';
+          navbarTitleText.textContent = '<%= __('nav.all_patients') %>';
+          navbarSubtitle.style.display = 'none';
         }
       }
 

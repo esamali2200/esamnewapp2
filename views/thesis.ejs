@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="<%= typeof currentLanguage !== 'undefined' ? currentLanguage : 'en' %>" dir="<%= typeof isRTL !== 'undefined' && isRTL ? 'rtl' : 'ltr' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bachelor Thesis - <%= typeof __('common.hospital_name') !== 'undefined' ? __('common.hospital_name') : 'Zliten Medical Center' %></title>
+  
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="/bootstrap-icons-1.10.5/font/bootstrap-icons.min.css"/>
+  <link href="/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/css/navbar-shared.css" rel="stylesheet" />
+  <link rel="shortcut icon" href="/img/ali.png" type="image/x-icon">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .dashboard-container {
+      padding: 20px;
+      max-width: 100%;
+    }
+
+    /* Thesis Specific Styles */
+    .thesis-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 40px 50px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    .thesis-container h1, 
+    .thesis-container h2, 
+    .thesis-container h3, 
+    .thesis-container h4 {
+      color: #2c3e50;
+      margin-top: 1.2em;
+      margin-bottom: 0.4em;
+    }
+
+    .thesis-container h1 {
+      font-size: 1.8rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .thesis-container h2 {
+      font-size: 1.4rem;
+      margin-top: 1.4em;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 0.2em;
+      font-weight: 600;
+    }
+
+    .thesis-container h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .thesis-container h4 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .subtitle-center {
+      text-align: center;
+      margin-top: 0.5em;
+      margin-bottom: 2em;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .author {
+      text-align: center;
+      margin-top: 2em;
+      margin-bottom: 2em;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #667eea;
+    }
+
+    .toc {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 2em 0;
+      border-left: 4px solid #667eea;
+    }
+
+    .toc h2 {
+      border-bottom: none;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+    }
+
+    .toc ol {
+      padding-left: 1.5em;
+    }
+
+    .toc a {
+      color: #4a5568;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .toc a:hover {
+      color: #667eea;
+      text-decoration: underline;
+    }
+
+    .section-label {
+      font-weight: bold;
+      color: #4a5568;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 2em 0;
+    }
+
+    @media (max-width: 600px) {
+      .thesis-container {
+        padding: 20px;
+        margin: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="dashboard-container">
+      <!-- Navbar -->
+      <%- include('partials/navbar', { 
+        pageTitle: 'Bachelor Thesis', 
+        pageIcon: 'book-half',
+        pageSubtitle: 'Digital Transformation in Healthcare',
+        activePage: 'thesis'
+      }) %>
+
+      <!-- Thesis Content -->
+      <div class="thesis-container mt-4">
+        <!-- Title & Faculty -->
+        <h1>Digital Transformation in Healthcare:<br> A Comprehensive Hospital Management System for Zliten Medical Center</h1>
+        <div class="subtitle-center">
+          FIMEK - Faculty of Economics and Engineering Management
+        </div>
+
+        <!-- Author -->
+        <div class="author">
+          Author: Esam Ali
+        </div>
+
+        <!-- Table of Contents -->
+        <section class="toc">
+          <h2>Table of Contents</h2>
+          <ol>
+            <li>
+              <a href="#chapter1">Chapter 1: Introduction</a>
+              <ol>
+                <li><a href="#background">1.1 Background</a></li>
+                <li><a href="#problem-statement">1.2 Problem Statement</a></li>
+                <li><a href="#research-objectives">1.3 Research Objectives</a></li>
+                <li><a href="#scope">1.4 Scope of the Study</a></li>
+                <li><a href="#thesis-structure">1.5 Thesis Structure</a></li>
+              </ol>
+            </li>
+            <li>
+              <a href="#chapter2">Chapter 2: Literature Review</a>
+              <ol>
+                <li><a href="#his">2.1 Hospital Information Systems</a></li>
+                <li><a href="#challenges-healthcare-it">2.2 Challenges in Healthcare IT</a></li>
+                <li><a href="#digital-transformation-hospitals">2.3 Digital Transformation in Hospitals</a></li>
+                <li><a href="#existing-solutions">2.4 Existing Solutions and Technologies</a></li>
+              </ol>
+            </li>
+            <li>
+              <a href="#chapter3">Chapter 3: System Analysis</a>
+              <ol>
+                <li><a href="#requirements-gathering">3.1 Requirements Gathering</a></li>
+                <li><a href="#functional-requirements">3.2 Functional Requirements</a></li>
+                <li><a href="#non-functional-requirements">3.3 Non-Functional Requirements</a></li>
+                <li><a href="#use-case-analysis">3.4 Use Case Analysis</a></li>
+                <li><a href="#er-overview">3.5 Entity Relationship Overview</a></li>
+              </ol>
+            </li>
+            <li>
+              <a href="#chapter4">Chapter 4: System Design</a>
+              <ol>
+                <li><a href="#mvc-architecture">4.1 MVC Architecture</a></li>
+                <li><a href="#database-design">4.2 Database Design</a></li>
+                <li><a href="#system-components">4.3 System Components</a></li>
+                <li><a href="#security-design">4.4 Security Design</a></li>
+                <li><a href="#uiux-design">4.5 UI/UX Design</a></li>
+              </ol>
+            </li>
+            <li>
+              <a href="#chapter5">Chapter 5: Implementation</a>
+              <ol>
+                <li><a href="#technology-stack">5.1 Technology Stack</a></li>
+                <li><a href="#backend-implementation">5.2 Backend Implementation</a></li>
+                <li><a href="#frontend-implementation">5.3 Frontend Implementation</a></li>
+                <li><a href="#security-implementation">5.4 Security Implementation</a></li>
+                <li><a href="#api-layer">5.5 API Layer</a></li>
+              </ol>
+            </li>
+            <li>
+              <a href="#chapter6">Chapter 6: Testing &amp; Evaluation</a>
+              <ol>
+                <li><a href="#testing-methodology">6.1 Testing Methodology</a></li>
+                <li><a href="#functional-testing">6.2 Functional Testing</a></li>
+                <li><a href="#performance-testing">6.3 Performance Testing</a></li>
+                <li><a href="#security-testing">6.4 Security Testing</a></li>
+                <li><a href="#evaluation-results">6.5 Evaluation Results</a></li>
+              </ol>
+            </li>
+            <li>
+              <a href="#chapter7">Chapter 7: Conclusion &amp; Future Work</a>
+              <ol>
+                <li><a href="#summary-of-findings">7.1 Summary of Findings</a></li>
+                <li><a href="#achievements">7.2 Achievements</a></li>
+                <li><a href="#limitations">7.3 Limitations</a></li>
+                <li><a href="#recommendations">7.4 Recommendations</a></li>
+              </ol>
+            </li>
+          </ol>
+        </section>
+
+        <hr>
+
+        <!-- Abstract -->
+        <section id="abstract">
+          <h2>Abstract</h2>
+          <p>
+            This thesis presents the design and development of a modern, secure, and scalable Hospital Management
+            System (HMS) for Zliten Medical Center. The system aims to replace traditional paper-based processes
+            with a digital platform capable of managing patient records, staff information, surgical workflows, and
+            hospital operations. The proposed system is built using Node.js, Express.js, and MongoDB, following the
+            MVC architecture and incorporating best practices in security, usability, and data management.
+          </p>
+        </section>
+
+        <!-- Chapter 1: Introduction -->
+        <section id="chapter1">
+          <h2>Chapter 1: Introduction</h2>
+
+          <h3 id="background">1.1 Background</h3>
+          <p>
+            (To be expanded in the full thesis: overview of digital transformation in healthcare, role of hospital
+            information systems, and context of Zliten Medical Center.)
+          </p>
+
+          <h3 id="problem-statement">1.2 Problem Statement</h3>
+          <p>
+            Healthcare institutions often rely on outdated paper-based systems that lead to inefficiencies, data loss,
+            duplicated records, and poor coordination among medical staff. Zliten Medical Center currently faces
+            challenges in managing patient data, tracking medical staff, scheduling surgical procedures, and generating
+            accurate reports. The absence of a centralized software solution limits operational efficiency and increases
+            the risk of human errors. There is a clear need for a secure, digital, and user-friendly Hospital Management
+            System to improve workflow, data accuracy, and overall patient care.
+          </p>
+
+          <h3 id="research-objectives">1.3 Research Objectives</h3>
+          <p class="section-label">Primary Objectives</p>
+          <ul>
+            <li>Design and develop a secure and scalable Hospital Management System.</li>
+            <li>Implement a modern web-based platform using Node.js, Express.js, and MongoDB.</li>
+            <li>Provide modules for managing patients, staff, surgeries, and administrative records.</li>
+            <li>Ensure data security through authentication, authorization, and encrypted storage.</li>
+            <li>Create an intuitive user interface suitable for medical staff.</li>
+          </ul>
+
+          <h3 id="scope">1.4 Scope of the Study</h3>
+          <p>
+            The system focuses on hospital operations relevant to patient management, staff management, surgical
+            procedure tracking, and administrative reporting. The scope includes system design, backend development,
+            database modeling, security implementation, and user interface design. External integrations, mobile
+            applications, and insurance/billing systems are outside the current scope but are proposed for future work.
+          </p>
+
+          <h3 id="thesis-structure">1.5 Thesis Structure</h3>
+          <p>
+            The thesis is structured into seven chapters, starting with the introduction and problem definition,
+            followed by a literature review of hospital information systems and digital transformation in healthcare.
+            Subsequent chapters cover system analysis, design, implementation, testing and evaluation, and finally the
+            conclusion and future work.
+          </p>
+        </section>
+
+        <!-- Chapter 2: Literature Review (headings only, content to be written later) -->
+        <section id="chapter2">
+          <h2>Chapter 2: Literature Review</h2>
+          <h3 id="his">2.1 Hospital Information Systems</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="challenges-healthcare-it">2.2 Challenges in Healthcare IT</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="digital-transformation-hospitals">2.3 Digital Transformation in Hospitals</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="existing-solutions">2.4 Existing Solutions and Technologies</h3>
+          <p>(Content to be developed.)</p>
+        </section>
+
+        <!-- Chapter 3: System Analysis -->
+        <section id="chapter3">
+          <h2>Chapter 3: System Analysis</h2>
+          <h3 id="requirements-gathering">3.1 Requirements Gathering</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="functional-requirements">3.2 Functional Requirements</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="non-functional-requirements">3.3 Non-Functional Requirements</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="use-case-analysis">3.4 Use Case Analysis</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="er-overview">3.5 Entity Relationship Overview</h3>
+          <p>(Content to be developed.)</p>
+        </section>
+
+        <!-- Chapter 4: System Design -->
+        <section id="chapter4">
+          <h2>Chapter 4: System Design</h2>
+          <h3 id="mvc-architecture">4.1 MVC Architecture</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="database-design">4.2 Database Design</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="system-components">4.3 System Components</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="security-design">4.4 Security Design</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="uiux-design">4.5 UI/UX Design</h3>
+          <p>(Content to be developed.)</p>
+        </section>
+
+        <!-- Chapter 5: Implementation -->
+        <section id="chapter5">
+          <h2>Chapter 5: Implementation</h2>
+          <h3 id="technology-stack">5.1 Technology Stack</h3>
+          <p>
+            The proposed system is built using Node.js, Express.js, and MongoDB, following the MVC architectural
+            pattern. The frontend is developed using EJS and Bootstrap for responsive and user-friendly interfaces.
+          </p>
+
+          <h3 id="backend-implementation">5.2 Backend Implementation</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="frontend-implementation">5.3 Frontend Implementation</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="security-implementation">5.4 Security Implementation</h3>
+          <p>
+            Security is ensured through user authentication, role-based authorization, and secure data handling.
+            Sensitive data is stored using encryption where appropriate, and session management is implemented to
+            prevent unauthorized access.
+          </p>
+
+          <h3 id="api-layer">5.5 API Layer</h3>
+          <p>(Content to be developed.)</p>
+        </section>
+
+        <!-- Chapter 6: Testing & Evaluation -->
+        <section id="chapter6">
+          <h2>Chapter 6: Testing &amp; Evaluation</h2>
+          <h3 id="testing-methodology">6.1 Testing Methodology</h3>
+          <p>
+            The methodology follows a software engineering approach consisting of:
+          </p>
+          <ul>
+            <li>Requirement Analysis – understanding hospital workflow and system needs.</li>
+            <li>System Design – creating architecture diagrams, ER models, and UI wireframes.</li>
+            <li>Implementation – developing the backend using Node.js/Express and the frontend using EJS/Bootstrap.</li>
+            <li>Testing – functional, usability, and security testing.</li>
+            <li>Evaluation – assessing performance, usability, and scalability.</li>
+            <li>Documentation – writing the thesis and preparing deployment guides.</li>
+          </ul>
+
+          <h3 id="functional-testing">6.2 Functional Testing</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="performance-testing">6.3 Performance Testing</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="security-testing">6.4 Security Testing</h3>
+          <p>
+            Testing includes manual verification of system functions such as login, patient registration, staff
+            creation, session timeout behavior, and dashboard analytics. Future work includes automated testing using
+            Jest and Cypress.
+          </p>
+
+          <h3 id="evaluation-results">6.5 Evaluation Results</h3>
+          <p>(Content to be developed.)</p>
+        </section>
+
+        <!-- Chapter 7: Conclusion & Future Work -->
+        <section id="chapter7">
+          <h2>Chapter 7: Conclusion &amp; Future Work</h2>
+
+          <h3 id="summary-of-findings">7.1 Summary of Findings</h3>
+          <p>
+            The proposed Hospital Management System is expected to significantly improve operational efficiency,
+            reduce administrative errors, improve patient data accuracy, and provide a scalable foundation for
+            future healthcare digitalization.
+          </p>
+
+          <h3 id="achievements">7.2 Achievements</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="limitations">7.3 Limitations</h3>
+          <p>(Content to be developed.)</p>
+
+          <h3 id="recommendations">7.4 Recommendations</h3>
+          <p>(Content to be developed.)</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

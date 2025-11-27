@@ -1,5 +1,5 @@
 exports.getLogin = (req, res) => {
-  if (req.session.isLoggedIn) {
+  if (req.session && req.session.isLoggedIn) {
     return res.redirect('/H');
   }
   res.render('user/login', { error: undefined });

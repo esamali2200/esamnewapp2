@@ -15,6 +15,7 @@
     <meta http-equiv="Expires" content="0">
 
     <link href="../css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../css/navbar-shared.css" rel="stylesheet" />
 
     <style>
       body {
@@ -27,64 +28,7 @@
         padding: 20px;
       }
 
-      /* Navbar */
-      .dashboard-header {
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 15px;
-        padding: 20px 25px;
-        margin-bottom: 25px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-
-      .dashboard-header h1 {
-        color: #2c3e50;
-        font-weight: 700;
-        margin: 0;
-        font-size: 1.8rem;
-      }
-
-      .dashboard-header .header-actions {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-
-      .btn-add-patient {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 10px 20px;
-        border-radius: 8px;
-        border: none;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .btn-add-patient:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        color: white;
-      }
-
-      /* RTL Fixes */
-      [dir="rtl"] .header-actions {
-        flex-direction: row-reverse;
-      }
-
-      [dir="rtl"] .view-toggle {
-        flex-direction: row-reverse;
-        margin-left: 10px !important;
-        margin-right: 0 !important;
-      }
-
+      /* RTL Fixes - Additional specific overrides */
       [dir="rtl"] .staff-stats {
         direction: ltr;
       }
@@ -121,37 +65,6 @@
       .btn-nav:hover {
         transform: translateY(-2px);
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-      }
-
-      /* View Toggle - Matching Dashboard */
-      .view-toggle {
-        background: #f8f9fa;
-        border-radius: 8px;
-        padding: 4px;
-        display: inline-flex;
-        gap: 4px;
-      }
-
-      .view-toggle button {
-        padding: 8px 16px;
-        border: none;
-        background: transparent;
-        border-radius: 6px;
-        font-weight: 600;
-        color: #6c757d;
-        transition: all 0.2s ease;
-        cursor: pointer;
-      }
-
-      .view-toggle button.active {
-        background: white;
-        color: #667eea;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      }
-
-      .view-toggle button:hover:not(.active) {
-        background: rgba(255, 255, 255, 0.5);
-        color: #495057;
       }
 
       /* Main Content Card */
@@ -413,7 +326,9 @@
       <%- include('partials/navbar', { 
         activePage: 'staff', 
         pageTitle: __('nav.all_staff'), 
-        pageIcon: 'people-fill'
+        pageIcon: 'people-fill',
+        csrfToken: csrfToken,
+        isRTL: isRTL
       }) %>
 
       <!-- Main Content -->

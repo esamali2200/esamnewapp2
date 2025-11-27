@@ -125,14 +125,14 @@ app.use((req, res, next) => {
 
 // middleware للتحقق من نشاط المستخدم
 const checkUserActivity = (req, res, next) => {
-  if (req.session.user) {
+  if (req.session && req.session.user) {
     const now = new Date();
     const lastActive = new Date(req.session.user.lastActive);
     const inactiveTime = now - lastActive;
     
     // إذا كان المستخدم غير نشط لمدة 15 دقيقة
     if (inactiveTime > config.security.sessionTimeout) {
-      req.session.destroy(err => {
+      return req.session.destroy(err => {
         if (err) console.log(err);
         return res.redirect('/?message=session_expired');
       });
@@ -189,9 +189,6 @@ app.get('/check-auth', (req, res) => {
   }
 });
 
-// Routes
-app.use('/', authRoutes);
-
 // المسارات
 app.use('/', authRoutes);
 app.use('/', patientsRoutes);
@@ -200,6 +197,11 @@ app.use('/staff', staffRoutes);
 // Project Documentation Route (hidden, no button needed)
 app.get('/project-documentation', (req, res) => {
   res.render('projectDocs');
+});
+
+// Thesis Route (hidden, for presentation)
+app.get('/thesis', (req, res) => {
+  res.render('thesis');
 });
 
 app.get("/user/add.html", isAuth, async (req, res) => {
@@ -246,7 +248,14 @@ app.get("/user/add.html", isAuth, async (req, res) => {
 app.get("/edit/:id", isAuth, (req, res) => {
   customer.findById(req.params.id)
     .then((result) => {
-      res.render("user/edit", { obj: result });
+      const currentLanguage = req.cookies.language || 'en';
+      const isRTL = currentLanguage === 'ar';
+      res.render("user/edit", { 
+        obj: result,
+        csrfToken: req.csrfToken(),
+        currentLanguage,
+        isRTL
+      });
     })
     .catch((err) => {
       console.log(err);
@@ -257,7 +266,15 @@ app.get("/edit/:id", isAuth, (req, res) => {
 app.get("/user/:id", isAuth, (req, res) => {
   customer.findById(req.params.id)
     .then((result) => {
-      res.render("user/view", { obj: result, moment: moment });
+      const currentLanguage = req.cookies.language || 'en';
+      const isRTL = currentLanguage === 'ar';
+      res.render("user/view", { 
+        obj: result, 
+        moment: moment,
+        csrfToken: req.csrfToken(),
+        currentLanguage,
+        isRTL
+      });
     })
     .catch((err) => {
       console.log(err);

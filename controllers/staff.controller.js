@@ -76,12 +76,18 @@ exports.getAllStaff = async (req, res) => {
     const departments = [...new Set(allStaff.map(s => s.department).filter(Boolean))].sort();
     const staffTypes = [...new Set(allStaff.map(s => s.staffType).filter(Boolean))].sort();
     
+    // Get language context
+    const currentLanguage = req.cookies.language || 'en';
+    const isRTL = currentLanguage === 'ar';
+    
     res.render('allStaff', {
       staffMembers: allStaff,
       departments,
       staffTypes,
       moment,
-      csrfToken: req.csrfToken()
+      csrfToken: req.csrfToken(),
+      currentLanguage,
+      isRTL
     });
   } catch (error) {
     console.error('Error fetching staff:', error);
@@ -111,10 +117,14 @@ exports.viewStaff = async (req, res) => {
     if (!staff) {
       return res.redirect('/staff/all?error=Staff member not found');
     }
+    const currentLanguage = req.cookies.language || 'en';
+    const isRTL = currentLanguage === 'ar';
     res.render('viewStaff', { 
       staff, 
       moment,
-      csrfToken: req.csrfToken() 
+      csrfToken: req.csrfToken(),
+      currentLanguage,
+      isRTL
     });
   } catch (error) {
     console.error('Error fetching staff:', error);
@@ -129,9 +139,13 @@ exports.getEditStaff = async (req, res) => {
     if (!staff) {
       return res.redirect('/staff/all?error=Staff member not found');
     }
+    const currentLanguage = req.cookies.language || 'en';
+    const isRTL = currentLanguage === 'ar';
     res.render('editStaff', { 
       staff,
-      csrfToken: req.csrfToken() 
+      csrfToken: req.csrfToken(),
+      currentLanguage,
+      isRTL
     });
   } catch (error) {
     console.error('Error fetching staff:', error);
